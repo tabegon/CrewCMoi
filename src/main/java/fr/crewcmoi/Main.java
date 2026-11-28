@@ -235,6 +235,7 @@ public class Main extends JavaPlugin {
 
         mergeMissingEntityInteractionDefaults();
         mergeMissingLootboxDefaults();
+        mergeMissingHalloweenDefaults();
 
         boolean removedFromMain = false;
         for (var entry : files.entrySet()) {
@@ -299,6 +300,41 @@ public class Main extends JavaPlugin {
             } catch (IOException exception) {
                 getLogger().warning("Impossible d'enregistrer les valeurs par défaut des interactions PNJ : "
                         + exception.getMessage());
+            }
+        }
+    }
+
+    private void mergeMissingHalloweenDefaults() {
+        File file = new File(getDataFolder(), "halloween.yml");
+        if (!file.isFile()) return;
+
+        YamlConfiguration current = YamlConfiguration.loadConfiguration(file);
+        YamlConfiguration defaults;
+        try (java.io.InputStream stream = getResource("halloween.yml")) {
+            if (stream == null) return;
+            defaults = YamlConfiguration.loadConfiguration(new InputStreamReader(stream, StandardCharsets.UTF_8));
+        } catch (IOException exception) {
+            getLogger().warning("Impossible de charger les valeurs par défaut d'halloween.yml : " + exception.getMessage());
+            return;
+        }
+
+        String path = "halloween";
+        if (!defaults.isConfigurationSection(path)) return;
+        boolean changed = false;
+        for (var entry : defaults.getConfigurationSection(path).getValues(true).entrySet()) {
+            if (entry.getValue() instanceof org.bukkit.configuration.ConfigurationSection) continue;
+            String key = path + "." + entry.getKey();
+            if (!current.contains(key)) {
+                current.set(key, entry.getValue());
+                changed = true;
+            }
+        }
+        if (changed) {
+            try {
+                current.save(file);
+                getLogger().info("Valeurs manquantes des défis et récompenses Halloween ajoutées sans écraser les réglages existants.");
+            } catch (IOException exception) {
+                getLogger().warning("Impossible d'enregistrer les valeurs par défaut d'halloween.yml : " + exception.getMessage());
             }
         }
     }

@@ -34,6 +34,11 @@ public class BountyCommand implements CommandExecutor, TabCompleter {
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        if (args.length > 0 && args[0].equalsIgnoreCase("server")) {
+            handleServerBounty(sender, args);
+            return true;
+        }
+
         if (!(sender instanceof Player player)) {
             Messages.send(sender, "bounty.command.player-only");
             return true;
@@ -60,6 +65,43 @@ public class BountyCommand implements CommandExecutor, TabCompleter {
 
         Messages.send(player, "bounty.command.usage");
         return true;
+    }
+
+    private void handleServerBounty(CommandSender sender, String[] args) {
+        if (sender instanceof Player player && !player.isOp() && !player.hasPermission("crew.admin")) {
+            Messages.send(player, "bounty.command.no-permission");
+            return;
+        }
+        if (args.length != 3) {
+            sender.sendMessage(ChatColor.RED + "Usage : /bounty server <joueur> <montant>");
+            return;
+        }
+
+        String targetName = args[1];
+        double amount;
+        try {
+            amount = MoneyFormat.parseWhole(args[2]);
+            if (!Double.isFinite(amount) || amount <= 0) throw new NumberFormatException();
+        } catch (NumberFormatException exception) {
+            sender.sendMessage(ChatColor.RED + "Le montant doit être un nombre entier positif.");
+            return;
+        }
+
+        var targetData = plugin.getEconomyManager().getPlayerDataByName(targetName);
+        if (targetData == null) {
+            sender.sendMessage(ChatColor.RED + "Joueur introuvable dans les données du serveur : " + targetName);
+            return;
+        }
+
+        bountyManager.addServerBounty(targetData.getUuid(), targetData.getName(), amount);
+        String currency = plugin.getConfig().getString("economy.currency-symbol", " coins");
+        sender.sendMessage(ChatColor.GREEN + "Prime du serveur ajoutée sur " + targetData.getName()
+                + " : " + MoneyFormat.format(amount) + currency + ".");
+        Player target = Bukkit.getPlayer(targetData.getUuid());
+        if (target != null) {
+            target.sendMessage(ChatColor.GOLD + "Une prime du serveur de " + MoneyFormat.format(amount)
+                    + currency + " a été placée sur toi.");
+        }
     }
 
     private void handleAdd(Player player, String[] args) {
@@ -114,8 +156,17 @@ public class BountyCommand implements CommandExecutor, TabCompleter {
             if ("add".startsWith(partial)) {
                 completions.add("add");
             }
+            if ("server".startsWith(partial) && (!(sender instanceof Player p) || p.isOp() || p.hasPermission("crew.admin"))) {
+                completions.add("server");
+            }
             if ("review".startsWith(partial) && sender instanceof Player p && (p.isOp() || p.hasPermission("crew.admin"))) {
                 completions.add("review");
+            }
+        } else if (args.length == 2 && args[0].equalsIgnoreCase("server")
+                && (!(sender instanceof Player p) || p.isOp() || p.hasPermission("crew.admin"))) {
+            String partial = args[1].toLowerCase();
+            for (var online : Bukkit.getOnlinePlayers()) {
+                if (online.getName().toLowerCase().startsWith(partial)) completions.add(online.getName());
             }
         } else if (args.length == 2 && args[0].equalsIgnoreCase("add")) {
             String partial = args[1].toLowerCase();

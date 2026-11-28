@@ -38,11 +38,13 @@ public class CrabClawListener implements Listener {
     private static final int MAX_DURABILITY = 128;
     private final Main plugin;
     private final NamespacedKey reachKey;
+    private final NamespacedKey pvpReachKey;
     private final NamespacedKey durabilityKey;
 
     public CrabClawListener(Main plugin) {
         this.plugin = plugin;
         this.reachKey = new NamespacedKey(plugin, "crab_claw_reach");
+        this.pvpReachKey = new NamespacedKey(plugin, "crab_claw_pvp_reach");
         this.durabilityKey = new NamespacedKey(plugin, "crab_claw_durability");
     }
 
@@ -206,15 +208,14 @@ public class CrabClawListener implements Listener {
     private void updateReach(Player player) {
         refreshClawDisplay(player.getInventory().getItemInMainHand());
         refreshClawDisplay(player.getInventory().getItemInOffHand());
-        AttributeInstance attribute = getBlockInteractionRange(player);
-        if (attribute == null) return;
-        AttributeModifier current = attribute.getModifier(reachKey);
-        boolean hasClaw = isClaw(player.getInventory().getItemInMainHand()) || isClaw(player.getInventory().getItemInOffHand());
-        if (hasClaw && current == null) {
-            attribute.addModifier(new AttributeModifier(reachKey, 1.0, AttributeModifier.Operation.ADD_NUMBER));
-        } else if (!hasClaw && current != null) {
-            attribute.removeModifier(reachKey);
-        }
+        boolean hasClaw = isClaw(player.getInventory().getItemInMainHand())
+                || isClaw(player.getInventory().getItemInOffHand());
+
+        // La pince ajoute 2 blocs de portée d'interaction avec les blocs.
+        updateReachModifier(getBlockInteractionRange(player), reachKey, hasClaw, 2.0);
+
+        // En combat, elle ajoute également 1 bloc de portée d'interaction avec les entités.
+        updateReachModifier(getEntityInteractionRange(player), pvpReachKey, hasClaw, 1.0);
     }
 
     private void refreshClawDisplay(ItemStack item) {
@@ -236,19 +237,47 @@ public class CrabClawListener implements Listener {
     }
 
     private AttributeInstance getBlockInteractionRange(Player player) {
-        Attribute attribute = null;
-        for (String name : new String[]{"BLOCK_INTERACTION_RANGE", "PLAYER_BLOCK_INTERACTION_RANGE"}) {
+        return getAttribute(player, "BLOCK_INTERACTION_RANGE", "PLAYER_BLOCK_INTERACTION_RANGE");
+    }
+
+    private AttributeInstance getEntityInteractionRange(Player player) {
+        return getAttribute(player, "ENTITY_INTERACTION_RANGE", "PLAYER_ENTITY_INTERACTION_RANGE");
+    }
+
+    private AttributeInstance getAttribute(Player player, String... names) {
+        for (String name : names) {
             try {
-                attribute = Attribute.valueOf(name);
-                break;
+                Attribute attribute = Attribute.valueOf(name);
+                AttributeInstance instance = player.getAttribute(attribute);
+                if (instance != null) return instance;
             } catch (IllegalArgumentException ignored) {
+                // Compatibilité avec les versions/API qui ne déclarent pas cet attribut.
             }
         }
-        return attribute == null ? null : player.getAttribute(attribute);
+        return null;
+    }
+
+    private void updateReachModifier(AttributeInstance attribute, NamespacedKey key,
+                                     boolean enabled, double amount) {
+        if (attribute == null) return;
+        AttributeModifier current = attribute.getModifier(key);
+        if (enabled && current == null) {
+            attribute.addModifier(new AttributeModifier(key, amount, AttributeModifier.Operation.ADD_NUMBER));
+        } else if (!enabled && current != null) {
+            attribute.removeModifier(current);
+        }
     }
 
     private void removeReach(Player player) {
-        AttributeInstance attribute = getBlockInteractionRange(player);
-        if (attribute != null && attribute.getModifier(reachKey) != null) attribute.removeModifier(reachKey);
+        AttributeInstance blockRange = getBlockInteractionRange(player);
+        if (blockRange != null) {
+            AttributeModifier modifier = blockRange.getModifier(reachKey);
+            if (modifier != null) blockRange.removeModifier(modifier);
+        }
+        AttributeInstance entityRange = getEntityInteractionRange(player);
+        if (entityRange != null) {
+            AttributeModifier modifier = entityRange.getModifier(pvpReachKey);
+            if (modifier != null) entityRange.removeModifier(modifier);
+        }
     }
 }

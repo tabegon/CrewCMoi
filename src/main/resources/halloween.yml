@@ -1,7 +1,7 @@
 halloween:
   enabled: true
   table:
-    price: 64.0
+    price: 10000.0
     itemsadder-id: server:summoning_table
     item-name: '&8&lᴛᴀʙʟᴇ ᴍᴀᴜᴅɪᴛᴇ'
   candy-corn-itemsadder-id: server:candy_corn
@@ -85,42 +85,87 @@ halloween:
     challenge-selected: '&dDéfi accepté : &f%challenge%&d !'
     challenge-completed: '&aDéfi terminé ! Votre récompense vous a été donnée.'
   challenges:
-    easy:
-      name: '&aDefi 1'
-      display-name: '&kabcde'
-      material: PAPER
-      difficulty: '&aFacile'
+    mythic_hunt:
+      random-pool: true
+      name: '&5Chasse aux créatures maudites'
+      display-name: '&k???'
+      material: DARK_OAK_LEAVES
+      difficulty: '&5Mystérieux'
+      type: MYTHIC_KILL
+      target: ''
+      min-amount: 10
+      max-amount: 30
+    monster_hunt:
+      random-pool: true
+      name: '&5Chasse aux monstres'
+      display-name: '&k???'
+      material: DARK_OAK_LEAVES
+      difficulty: '&5Mystérieux'
       type: KILL
-      target: ZOMBIE
-      amount: 10
-      reward:
-        money: 1000.0
-        message: '&aRécompense : &e+1000 '
-        commands: []
-        items: {}
-    medium:
-      name: '&6Defi 2'
-      display-name: '&kqwert'
-      material: PAPER
-      difficulty: '&6Moyen'
-      type: KILL
-      target: SKELETON
-      amount: 25
-      reward:
-        money: 2500.0
-        message: '&aRécompense : &e+2500 '
-        commands: []
-        items: {}
-    hard:
-      name: '&cDefi 3'
-      display-name: '&kzxcvb'
-      material: PAPER
-      difficulty: '&cDifficile'
-      type: KILL
-      target: WITCH
-      amount: 15
-      reward:
-        money: -1000.0
-        message: '&cMalus : &e-1000 '
-        commands: []
-        items: {}
+      target: ANY
+      min-amount: 10
+      max-amount: 30
+    collect_candy:
+      random-pool: true
+      name: '&5Collecte de Candy Corn'
+      display-name: '&k???'
+      material: DARK_OAK_LEAVES
+      difficulty: '&5Mystérieux'
+      type: COLLECT_ITEMSADDER
+      itemsadder-id: server:candy_corn
+      min-amount: 10
+      max-amount: 30
+    collect_autumn:
+      random-pool: true
+      name: '&5Collecte de feuilles'
+      display-name: '&k???'
+      material: DARK_OAK_LEAVES
+      difficulty: '&5Mystérieux'
+      type: COLLECT_ITEMSADDER
+      itemsadder-id: server:autumn_leaves
+      min-amount: 10
+      max-amount: 30
+    player_hunt:
+      random-pool: true
+      name: '&5Chasse à un joueur'
+      display-name: '&k???'
+      material: DARK_OAK_LEAVES
+      difficulty: '&5Mystérieux'
+      type: KILL_PLAYER
+      min-amount: 1
+      max-amount: 1
+  reward-pool:
+    coins_small:
+      money: 5000.0
+      message: '&aRécompense : &e+500 '
+    coins_medium:
+      money: 15000.0
+      message: '&aRécompense : &e+1500 '
+    candy_corn:
+      itemsadder:
+        server:candy_corn: 16
+      message: '&aRécompense : &616 Candy Corn'
+    speed_iii:
+      potion-items:
+        SPEED:
+          level: 3
+          duration-seconds: 180
+          amount: 1
+          display-name: '&bPotion de Vitesse III'
+      message: '&aRécompense : &bPotion de Vitesse III'
+    strength_iii:
+      potion-items:
+        STRENGTH:
+          level: 3
+          duration-seconds: 120
+          amount: 1
+          display-name: '&cPotion de Force III'
+      message: '&aRécompense : &cPotion de Force III'
+    regeneration_iii:
+      potion-items:
+        REGENERATION:
+          level: 3
+          duration-seconds: 45
+          amount: 1
+          display-name: '&dPotion de Régénération III'
+      message: '&aRécompense : &dPotion de Régénération III'

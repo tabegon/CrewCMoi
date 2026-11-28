@@ -59,8 +59,8 @@ commands:
     aliases: [t]
     permission: crew.command.team
   bounty:
-    description: Ouvre la liste des primes, en place une sur un joueur, ou (admin) valide les raisons en attente.
-    usage: /bounty [add <joueur> <montant> [raison]|review]
+    description: Ouvre la liste des primes, en place une sur un joueur ou permet aux admins d'ajouter une prime du serveur.
+    usage: /bounty [add <joueur> <montant> [raison]|server <joueur> <montant>|review]
     aliases: [prime]
     permission: crew.command.bounty
   info:

@@ -40,7 +40,18 @@ public class HalloweenListener implements Listener {
             int page = ((HalloweenNpcHolder)e.getInventory().getHolder()).getPage();
             buy(p, page, slot);
         }
-        else if(e.getInventory().getHolder() instanceof HalloweenChallengeHolder){ e.setCancelled(true); int slot=e.getRawSlot(); String id=null; var ids=manager.getChallengeIds(); if(slot==11&&ids.size()>0)id=ids.get(0); if(slot==13&&ids.size()>1)id=ids.get(1); if(slot==15&&ids.size()>2)id=ids.get(2); if(id!=null && manager.chooseChallenge(p,id)) p.closeInventory(); }
+        else if (e.getInventory().getHolder() instanceof HalloweenChallengeHolder) {
+            e.setCancelled(true);
+            int slot = e.getRawSlot();
+            if (slot == 11 || slot == 13 || slot == 15) {
+                if (manager.chooseRandomChallenge(p)) p.closeInventory();
+                else if (manager.hasChosenToday(p.getUniqueId())) {
+                    p.sendMessage(color("&cTu as déjà choisi un défi aujourd'hui."));
+                } else {
+                    p.sendMessage(color("&cAucun défi n'est configuré pour la table maudite."));
+                }
+            }
+        }
     }
     @EventHandler public void dragGui(InventoryDragEvent e){ if(e.getInventory().getHolder() instanceof HalloweenNpcHolder || e.getInventory().getHolder() instanceof HalloweenChallengeHolder) e.setCancelled(true); }
     private void buy(Player p, int page, int slot){
@@ -143,5 +154,7 @@ public class HalloweenListener implements Listener {
         }
     }
     @EventHandler public void kill(EntityDeathEvent e){manager.handleKill(e);}
+    @EventHandler public void playerKill(org.bukkit.event.entity.PlayerDeathEvent e){manager.handlePlayerKill(e);}
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true) public void collect(org.bukkit.event.entity.EntityPickupItemEvent e){manager.handlePickup(e);}
     private String color(String s){return ChatColor.translateAlternateColorCodes('&',s);}
 }

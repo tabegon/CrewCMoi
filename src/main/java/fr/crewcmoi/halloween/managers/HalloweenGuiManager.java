@@ -106,28 +106,24 @@ public class HalloweenGuiManager {
         HalloweenChallengeHolder holder = new HalloweenChallengeHolder();
         Inventory inv = Bukkit.createInventory(holder, 27, color("&8&lTable maudite &8• &7Défis"));
         holder.setInventory(inv);
-        for (int i=0;i<27;i++) inv.setItem(i, GuiItems.nothing(" "));
-        List<String> ids = manager.getChallengeIds();
-        int[] slots = {11,13,15};
-        for (int i=0;i<Math.min(3, ids.size());i++) {
-            String id=ids.get(i);
-            String path="halloween.challenges."+id;
-            Material mat=Material.matchMaterial(plugin.getConfig().getString(path+".material","PAPER"));
-            if(mat==null) mat=Material.PAPER;
-            ItemStack item=new ItemStack(mat);
-            ItemMeta meta=item.getItemMeta();
-            if(meta!=null){
-                meta.setDisplayName(color(plugin.getConfig().getString(path+".display-name","&k???")));
-                List<String> lore=new ArrayList<>();
-                lore.add(color("&7Défi : &f"+manager.getChallengeName(id)));
-                lore.add(color("&7Difficulté : "+plugin.getConfig().getString(path+".difficulty","?")));
-                lore.add(color("&7Objectif : &f"+plugin.getConfig().getInt(path+".amount",1)));
-                if(manager.hasChosenToday(p.getUniqueId())) lore.add(color("&cVous avez déjà choisi aujourd'hui."));
-                else lore.add(color("&aCliquez pour accepter ce défi"));
+        for (int i = 0; i < 27; i++) inv.setItem(i, GuiItems.nothing(" "));
+        int[] slots = {11, 13, 15};
+        for (int slot : slots) {
+            ItemStack leaf = new ItemStack(Material.DARK_OAK_LEAVES);
+            ItemMeta meta = leaf.getItemMeta();
+            if (meta != null) {
+                meta.setDisplayName(color("&kDéfi inconnu"));
+                List<String> lore = new ArrayList<>();
+                if (manager.hasChosenToday(p.getUniqueId())) {
+                    lore.add(color("&cTu as déjà choisi ton défi aujourd'hui."));
+                } else {
+                    lore.add(color("&7Le contenu est caché."));
+                    lore.add(color("&aClique pour révéler un défi aléatoire."));
+                }
                 meta.setLore(lore);
-                item.setItemMeta(meta);
+                leaf.setItemMeta(meta);
             }
-            inv.setItem(slots[i],item);
+            inv.setItem(slot, leaf);
         }
         p.openInventory(inv);
     }
