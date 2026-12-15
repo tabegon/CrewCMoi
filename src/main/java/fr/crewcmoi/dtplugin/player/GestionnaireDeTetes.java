@@ -82,7 +82,7 @@ public final class GestionnaireDeTetes implements Listener {
     }
 
     private void appliquerLesCoeurs(Player joueur, int nombre) {
-        AttributeInstance attribut = joueur.getAttribute(Attribute.MAX_HEALTH);
+        AttributeInstance attribut = joueur.getAttribute(Attribute.GENERIC_MAX_HEALTH);
         if (attribut == null) return;
         attribut.getModifiers().stream().filter(modificateur -> modificateur.getKey().equals(cleBonus))
                 .toList().forEach(attribut::removeModifier);

@@ -105,6 +105,10 @@ public final class FabriqueDItemsDArmes {
     }
 
     private void appliquerLeCustomModelData(ItemMeta meta, IdentifiantArme identifiant) {
+        if (identifiant == IdentifiantArme.TRIDENT_DE_ZEUS) {
+            return;
+        }
+
         int valeur = switch (identifiant) {
             case LIFESTEAL_SWORD -> 1;
             case GOD_SWORD -> 2;
@@ -113,31 +117,10 @@ public final class FabriqueDItemsDArmes {
             case WITHER_SWORD -> 5;
             case ENDERDRAGON_SWORD -> 6;
             case SPEAR, ARC_EXPLOSIF, MACE, LAVA_CROSSBOW, BATTLE_AXE -> 1;
-            case TRIDENT_DE_ZEUS -> {
-                return;
-            }
+            case TRIDENT_DE_ZEUS -> 0;
         };
 
-        try {
-            Method getter = meta.getClass().getMethod("getCustomModelDataComponent");
-            Object composant = getter.invoke(meta);
-            Method setFloats = composant.getClass().getMethod("setFloats", List.class);
-            setFloats.invoke(composant, List.of((float) valeur));
-
-            for (Method method : meta.getClass().getMethods()) {
-                if (method.getName().equals("setCustomModelDataComponent")
-                        && method.getParameterCount() == 1
-                        && method.getParameterTypes()[0].isAssignableFrom(composant.getClass())) {
-                    method.invoke(meta, composant);
-                    return;
-                }
-            }
-
-            meta.setCustomModelData(valeur);
-        } catch (NoSuchMethodException | IllegalAccessException | InvocationTargetException
-                 | SecurityException exception) {
-            meta.setCustomModelData(valeur);
-        }
+        meta.setCustomModelData(valeur);
     }
 
     private void appliquerLesEnchantementsInitiaux(ItemMeta meta, IdentifiantArme identifiant) {
