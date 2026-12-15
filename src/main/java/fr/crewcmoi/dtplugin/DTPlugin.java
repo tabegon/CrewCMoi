@@ -1,6 +1,9 @@
 package fr.crewcmoi.dtplugin;
 
+import fr.crewcmoi.dtplugin.boussole.GestionnaireDeTraque;
 import fr.crewcmoi.dtplugin.command.CommandeDTPlugin;
+import fr.crewcmoi.dtplugin.command.CommandeDTPluginAdmin;
+import fr.crewcmoi.dtplugin.command.CommandeTrust;
 import fr.crewcmoi.dtplugin.config.ChargeurDeConfiguration;
 import fr.crewcmoi.dtplugin.config.ConfigurationCourante;
 import fr.crewcmoi.dtplugin.config.ErreurDeConfiguration;
@@ -22,6 +25,9 @@ import fr.crewcmoi.dtplugin.listener.InteractionDesArmesListener;
 import fr.crewcmoi.dtplugin.listener.InvocationsListener;
 import fr.crewcmoi.dtplugin.listener.InventaireListener;
 import fr.crewcmoi.dtplugin.listener.MortDesJoueursListener;
+import fr.crewcmoi.dtplugin.listener.EnchantementsDesArmesListener;
+import fr.crewcmoi.dtplugin.listener.MaceMissListener;
+import fr.crewcmoi.dtplugin.listener.MeuleListener;
 import fr.crewcmoi.dtplugin.listener.ObjetsAuSolListener;
 import fr.crewcmoi.dtplugin.listener.ProjectilesDesArmesListener;
 import fr.crewcmoi.dtplugin.listener.PvpListener;
@@ -36,9 +42,11 @@ import fr.crewcmoi.dtplugin.player.ArmesDuJoueur;
 import fr.crewcmoi.dtplugin.player.BonusDeVie;
 import fr.crewcmoi.dtplugin.player.ControleDeDuplication;
 import fr.crewcmoi.dtplugin.player.EffetsPermanents;
+import fr.crewcmoi.dtplugin.player.GestionnaireDeTetes;
 import fr.crewcmoi.dtplugin.player.SuiviDesDetenteurs;
 import fr.crewcmoi.dtplugin.pvp.FiltreDeCibles;
 import fr.crewcmoi.dtplugin.pvp.GestionnairePvp;
+import fr.crewcmoi.dtplugin.pvp.GestionnaireDeConfiance;
 import fr.crewcmoi.dtplugin.weapon.DonneesDesArmes;
 import fr.crewcmoi.dtplugin.weapon.FabriqueDItemsDArmes;
 import fr.crewcmoi.dtplugin.weapon.GestionnaireArmes;
@@ -75,6 +83,7 @@ public final class DTPlugin extends JavaPlugin {
     private DonneesDesArmes donnees;
     private GestionnaireEvenement evenement;
     private GestionnairePvp pvp;
+    private GestionnaireDeConfiance confiance;
     private SuiviDesWardens wardens;
     private GestionnaireDEtourdissement etourdissements;
     private SuiviDesProjectiles projectiles;
@@ -89,6 +98,8 @@ public final class DTPlugin extends JavaPlugin {
     private GestionnaireDeCrafts gestionnaireDeCrafts;
     private ServiceDeCraft serviceDeCraft;
     private DistributeurDArmes distributeur;
+    private GestionnaireDeTraque traqueur;
+    private GestionnaireDeTetes gestionnaireDeTetes;
 
     @Override
     public void onEnable() {
@@ -137,6 +148,8 @@ public final class DTPlugin extends JavaPlugin {
         if (chargerLesDonneesPersistantes()) {
             creerLesServicesDeCombat();
             creerLesServicesDeSuivi();
+            traqueur = new GestionnaireDeTraque(this, armesDuJoueur, confiance);
+            traqueur.demarrer();
             creerLesServicesDeCraft();
             gestionnaireDeCrafts.enregistrerLesRecettes();
             enregistrerLesListeners();
@@ -156,6 +169,8 @@ public final class DTPlugin extends JavaPlugin {
         donnees = new DonneesDesArmes(new DepotDesDonneesDArmes(connexion), ecriture);
         evenement = new GestionnaireEvenement(depotDeLEvenement, configuration, System::currentTimeMillis);
         pvp = new GestionnairePvp(this, evenement, messages, depotDeLEvenement, ecriture);
+        confiance = new GestionnaireDeConfiance(this);
+        gestionnaireDeTetes = new GestionnaireDeTetes(this);
         wardens = new SuiviDesWardens(this);
         etourdissements = new GestionnaireDEtourdissement(this);
         projectiles = new SuiviDesProjectiles(this);
@@ -176,7 +191,7 @@ public final class DTPlugin extends JavaPlugin {
 
     private void creerLesServicesDeCombat() {
         applicateur = new ApplicateurDeDegats();
-        FiltreDeCibles filtre = new FiltreDeCibles(pvp, wardens);
+        FiltreDeCibles filtre = new FiltreDeCibles(pvp, wardens, confiance);
         EffetsVisuels effets = new EffetsVisuels();
         ExplosionControlee explosions = new ExplosionControlee(filtre, applicateur, effets);
         NotificateurDeCooldown notificateur = new NotificateurDeCooldown(cooldowns, messages);
@@ -208,14 +223,19 @@ public final class DTPlugin extends JavaPlugin {
 
     private void enregistrerLesListeners() {
         enregistrer(new InteractionDesArmesListener(armesDuJoueur, gestionnaireArmes, activateur, messages));
-        enregistrer(new CombatDesArmesListener(armesDuJoueur, capacites, applicateur));
-        enregistrer(new ProjectilesDesArmesListener(gestionnaireArmes, capacites, projectiles));
+        enregistrer(new MeuleListener(marqueur));
+        enregistrer(gestionnaireDeTetes);
+        enregistrer(new EnchantementsDesArmesListener(marqueur));
+        enregistrer(new MaceMissListener(this, configuration, armesDuJoueur, cooldowns,
+                new NotificateurDeCooldown(cooldowns, messages), messages, new AffichageDuCooldown(this)));
+        enregistrer(new CombatDesArmesListener(armesDuJoueur, capacites, applicateur, confiance));
+        enregistrer(new ProjectilesDesArmesListener(gestionnaireArmes, capacites, projectiles, confiance));
         enregistrer(new CraftListener(gestionnaireDeCrafts, serviceDeCraft));
         enregistrer(new MortDesJoueursListener(armesDuJoueur, gestionnaireArmes, capacites, registreDesCrafts));
         enregistrer(new ConnexionListener(suivi, effetsPermanents));
         enregistrer(new InventaireListener(suivi, marqueur));
         enregistrer(new ObjetsAuSolListener(gestionnaireArmes));
-        enregistrer(new PvpListener(pvp, messages, cooldowns));
+        enregistrer(new PvpListener(pvp, messages, cooldowns, confiance));
         enregistrer(new EtourdissementListener(etourdissements));
         enregistrer(new InvocationsListener(wardens, pvp));
     }
@@ -230,6 +250,14 @@ public final class DTPlugin extends JavaPlugin {
                 registreDesCrafts, gestionnaireDeCrafts, distributeur, getLogger());
         commande.setExecutor(executeur);
         commande.setTabCompleter(executeur);
+        PluginCommand commandeAdmin = getCommand("dtpluginadmin");
+        CommandeDTPluginAdmin executeurAdmin = new CommandeDTPluginAdmin(distributeur, pvp, cooldowns);
+        commandeAdmin.setExecutor(executeurAdmin);
+        commandeAdmin.setTabCompleter(executeurAdmin);
+        PluginCommand commandeTrust = getCommand("trust");
+        CommandeTrust executeurTrust = new CommandeTrust(confiance);
+        commandeTrust.setExecutor(executeurTrust);
+        commandeTrust.setTabCompleter(executeurTrust);
     }
 
     private void demarrerLesTaches() {
@@ -257,6 +285,9 @@ public final class DTPlugin extends JavaPlugin {
     private void retirerLesRecettes() {
         if (gestionnaireDeCrafts != null) {
             gestionnaireDeCrafts.retirerLesRecettes();
+        }
+        if (traqueur != null) {
+            traqueur.arreter();
         }
     }
 

@@ -1,6 +1,7 @@
 package fr.crewcmoi.dtplugin.listener;
 
 import fr.crewcmoi.dtplugin.weapon.ArmePossedee;
+import fr.crewcmoi.dtplugin.pvp.GestionnaireDeConfiance;
 import fr.crewcmoi.dtplugin.weapon.GestionnaireArmes;
 import fr.crewcmoi.dtplugin.weapon.ability.CapaciteSurImpact;
 import fr.crewcmoi.dtplugin.weapon.ability.CapaciteSurTir;
@@ -22,12 +23,14 @@ public final class ProjectilesDesArmesListener implements Listener {
     private final GestionnaireArmes armes;
     private final RegistreDesCapacites capacites;
     private final SuiviDesProjectiles projectiles;
+    private final GestionnaireDeConfiance confiance;
 
     public ProjectilesDesArmesListener(GestionnaireArmes armes, RegistreDesCapacites capacites,
-                                       SuiviDesProjectiles projectiles) {
+                                       SuiviDesProjectiles projectiles, GestionnaireDeConfiance confiance) {
         this.armes = armes;
         this.capacites = capacites;
         this.projectiles = projectiles;
+        this.confiance = confiance;
     }
 
     @EventHandler(ignoreCancelled = true)
@@ -55,6 +58,11 @@ public final class ProjectilesDesArmesListener implements Listener {
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void quandUnProjectileInflige(EntityDamageByEntityEvent evenement) {
         if (evenement.getDamager() instanceof Projectile projectile) {
+            if (evenement.getEntity() instanceof Player victime && projectile.getShooter() instanceof Player tireur
+                    && confiance.estTrusted(tireur, victime)) {
+                evenement.setCancelled(true);
+                return;
+            }
             projectiles.retrouver(projectile.getUniqueId())
                     .ifPresent(informations -> ajusterLesDegatsDuProjectile(evenement, informations));
         }

@@ -42,7 +42,7 @@ public record ParametresArmes(
 
     public record GodSword(int sharpnessInitiale, int sharpnessMaximale, int gainParElimination, int perteALaMort) {
         public GodSword {
-            Verifications.exigerEntierEntre("weapons.god_sword.initial-sharpness", sharpnessInitiale, 1, 255);
+            Verifications.exigerEntierEntre("weapons.god_sword.initial-sharpness", sharpnessInitiale, 0, 255);
             Verifications.exigerEntierEntre("weapons.god_sword.max-sharpness", sharpnessMaximale, sharpnessInitiale, 255);
             Verifications.exigerEntierPositif("weapons.god_sword.sharpness-gain-per-kill", gainParElimination);
             Verifications.exigerEntierPositifOuNul("weapons.god_sword.sharpness-loss-on-death", perteALaMort);

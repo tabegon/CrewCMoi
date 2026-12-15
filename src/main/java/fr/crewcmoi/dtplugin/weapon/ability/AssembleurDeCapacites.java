@@ -86,7 +86,6 @@ public final class AssembleurDeCapacites {
     }
 
     private void assemblerLesArmesDeMelee(RegistreDesCapacites registre) {
-        registre.enregistrer(IdentifiantArme.MACE, new CapaciteCoupEcrasant(configuration, cooldowns, notificateur, messages, affichage));
         registre.enregistrer(IdentifiantArme.BATTLE_AXE,
                 new CapaciteEtourdissement(configuration, cooldowns, notificateur, messages, etourdissements, affichage));
         registre.enregistrer(IdentifiantArme.WITHER_SWORD, new CapaciteEffetWither(configuration));

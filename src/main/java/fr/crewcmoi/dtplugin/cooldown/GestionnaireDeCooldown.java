@@ -31,6 +31,14 @@ public final class GestionnaireDeCooldown {
         return (millisecondes + MILLISECONDES_PAR_SECONDE - 1L) / MILLISECONDES_PAR_SECONDE;
     }
 
+    public void reinitialiser(UUID joueur) {
+        finsDeCooldown.keySet().removeIf(cle -> cle.joueur().equals(joueur));
+    }
+
+    public void reinitialiserTout() {
+        finsDeCooldown.clear();
+    }
+
     public void purgerLesCooldownsTermines() {
         long maintenant = horlogeEnMillis.getAsLong();
         finsDeCooldown.values().removeIf(fin -> fin <= maintenant);

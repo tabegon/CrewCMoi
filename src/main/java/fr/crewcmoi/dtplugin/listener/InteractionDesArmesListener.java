@@ -7,15 +7,12 @@ import fr.crewcmoi.dtplugin.weapon.ArmePossedee;
 import fr.crewcmoi.dtplugin.weapon.GestionnaireArmes;
 import fr.crewcmoi.dtplugin.weapon.ability.ActivateurDeCapacites;
 import fr.crewcmoi.dtplugin.weapon.ability.TypeDeDeclencheur;
-import java.util.Map;
 import java.util.Optional;
+import java.util.Map;
 import org.bukkit.entity.Player;
-import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.block.Action;
-import org.bukkit.event.player.PlayerInteractEvent;
-import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.event.player.PlayerSwapHandItemsEvent;
 
 public final class InteractionDesArmesListener implements Listener {
 
@@ -33,22 +30,15 @@ public final class InteractionDesArmesListener implements Listener {
     }
 
     @EventHandler
-    public void quandUnJoueurInteragit(PlayerInteractEvent evenement) {
-        if (estUnClicDroitAutoriseDeLaMainPrincipale(evenement)) {
-            Player joueur = evenement.getPlayer();
-            Optional<ArmePossedee> arme = armesDuJoueur.armeEnMainPrincipale(joueur);
-            if (arme.isPresent()) {
-                activateur.activerLesCapacitesDuClic(joueur, arme.get(), TypeDeDeclencheur.depuis(joueur.isSneaking()));
-            } else {
-                signalerUneArmeNonReconnue(joueur);
-            }
+    public void quandUnJoueurChangeSesMains(PlayerSwapHandItemsEvent evenement) {
+        Player joueur = evenement.getPlayer();
+        Optional<ArmePossedee> arme = armesDuJoueur.armeEnMainPrincipale(joueur);
+        if (arme.isPresent()) {
+            evenement.setCancelled(true);
+            activateur.activerLesCapacitesDuClic(joueur, arme.get(), TypeDeDeclencheur.depuis(joueur.isSneaking()));
+        } else {
+            signalerUneArmeNonReconnue(joueur);
         }
-    }
-
-    private boolean estUnClicDroitAutoriseDeLaMainPrincipale(PlayerInteractEvent evenement) {
-        Action action = evenement.getAction();
-        boolean clicDroit = action == Action.RIGHT_CLICK_AIR || action == Action.RIGHT_CLICK_BLOCK;
-        return evenement.getHand() == EquipmentSlot.HAND && clicDroit && evenement.useItemInHand() != Event.Result.DENY;
     }
 
     private void signalerUneArmeNonReconnue(Player joueur) {

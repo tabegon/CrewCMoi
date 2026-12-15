@@ -32,6 +32,10 @@ public final class CapaciteVolDeCoeur implements CapaciteSurElimination, Capacit
         int nouveauxCoeurs = CalculsDeProgression.coeursApresUneElimination(lireLesCoeurs(), coeursMaximum());
         donnees.ecrireEntier(IdentifiantArme.LIFESTEAL_SWORD, CLE_DES_COEURS, nouveauxCoeurs);
         bonusDeVie.appliquer(tueur, nouveauxCoeurs);
+        org.bukkit.attribute.AttributeInstance attributVie = tueur.getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH);
+        if (attributVie != null) {
+            tueur.setHealth(Math.min(attributVie.getValue(), tueur.getHealth() + 2.0));
+        }
     }
 
     @Override

@@ -77,7 +77,11 @@ public final class CapaciteSharpnessEvolutive
 
     private void definirLaSharpness(ItemStack item, int niveau) {
         ItemMeta meta = item.getItemMeta();
-        meta.addEnchant(Enchantment.SHARPNESS, niveau, true);
+        if (niveau <= 0) {
+            meta.removeEnchant(Enchantment.SHARPNESS);
+        } else {
+            meta.addEnchant(Enchantment.SHARPNESS, niveau, true);
+        }
         item.setItemMeta(meta);
     }
 }

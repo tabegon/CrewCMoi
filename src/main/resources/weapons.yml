@@ -35,7 +35,7 @@ weapons:
         H: PLAYER_HEAD
         G: GOLD_BLOCK
         T: TOTEM_OF_UNDYING
-    initial-sharpness: 5
+    initial-sharpness: 0
     max-sharpness: 10
     sharpness-gain-per-kill: 1
     sharpness-loss-on-death: 2
@@ -80,7 +80,7 @@ weapons:
         S: NAUTILUS_SHELL
         C: HEART_OF_THE_SEA
     riptide-level: 3
-    damage-multiplier: 1.3
+    damage-multiplier: 1.6
     throw-cooldown: 8
     throw-speed: 2.5
 
@@ -124,7 +124,7 @@ weapons:
         X: CROSSBOW
         W: NETHER_WART
     explosion-radius: 3.0
-    explosion-damage: 8.0
+    explosion-damage: 12.0
     fire-seconds: 6
 
   battle_axe:
@@ -187,7 +187,7 @@ weapons:
     warden-duration: 20
     summon-cooldown: 90
     beam-cooldown: 12
-    beam-damage: 12.0
+    beam-damage: 16.0
     beam-range: 20.0
 
   wither_sword:
@@ -236,7 +236,7 @@ weapons:
     dash-strength: 1.8
     dash-cooldown: 6
     breath-cooldown: 15
-    breath-damage: 3.0
+    breath-damage: 5.0
     breath-radius: 3.0
     breath-duration-seconds: 5
     breath-range: 20.0

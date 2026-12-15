@@ -43,7 +43,7 @@ public final class GestionnaireArmes {
 
     private Optional<ArmePossedee> construireSiLInstanceEstEnregistree(IdentifiantArme identifiant, UUID instance,
                                                                        ItemStack item, int emplacement) {
-        if (registre.instanceEstCelleDeLArme(identifiant, instance)) {
+        if (registre.instanceEstCelleDeLArme(identifiant, instance) || marqueur.estUnDonAdministrateur(item)) {
             return Optional.of(new ArmePossedee(recupererArme(identifiant), instance, item, emplacement));
         }
         return Optional.empty();

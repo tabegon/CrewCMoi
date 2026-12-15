@@ -8,6 +8,12 @@ commands:
   dtplugin:
     description: Commandes d'administration de DT-Plugin
     usage: /dtplugin <help|reload|status|start|give>
+  dtpluginadmin:
+    description: Commandes administrateur avancées de DT-Plugin
+    usage: /dtpluginadmin
+  trust:
+    description: Gérer les joueurs de confiance
+    usage: /trust <add|remove|list>
 permissions:
   dtplugin.admin:
     description: Autorise les commandes d'administration de DT-Plugin

@@ -1,13 +1,12 @@
 package fr.crewcmoi.dtplugin.listener;
 
 import fr.crewcmoi.dtplugin.weapon.combat.GestionnaireDEtourdissement;
-import org.bukkit.Location;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
-import org.bukkit.event.player.PlayerMoveEvent;
+import io.papermc.paper.event.entity.EntityMoveEvent;
 
 public final class EtourdissementListener implements Listener {
 
@@ -18,9 +17,9 @@ public final class EtourdissementListener implements Listener {
     }
 
     @EventHandler(ignoreCancelled = true)
-    public void quandUnJoueurBouge(PlayerMoveEvent evenement) {
-        if (etourdissements.estEtourdi(evenement.getPlayer().getUniqueId())) {
-            evenement.setTo(figerLeDeplacement(evenement.getFrom(), evenement.getTo()));
+    public void quandUneEntiteBouge(EntityMoveEvent evenement) {
+        if (etourdissements.estEtourdi(evenement.getEntity().getUniqueId())) {
+            evenement.setCancelled(true);
         }
     }
 
@@ -38,13 +37,4 @@ public final class EtourdissementListener implements Listener {
         }
     }
 
-    private Location figerLeDeplacement(Location depart, Location arrivee) {
-        Location figee = depart.clone();
-        figee.setYaw(arrivee.getYaw());
-        figee.setPitch(arrivee.getPitch());
-        if (arrivee.getY() < depart.getY()) {
-            figee.setY(arrivee.getY());
-        }
-        return figee;
-    }
 }

@@ -32,11 +32,18 @@ public final class FabriqueDItemsDArmes {
 
         nommerLItemSiDemande(meta, arme);
         meta.lore(composerLaDescription(arme));
+        appliquerLeCustomModelData(meta, arme.identifiant());
         appliquerLesEnchantementsInitiaux(meta, arme.identifiant());
         definirLeGroupeDeCooldown(meta, arme.identifiant());
 
         item.setItemMeta(meta);
         marqueur.marquer(item, arme.identifiant(), instance);
+        return item;
+    }
+
+    public ItemStack creerItemAdministrateur(Arme arme, UUID instance) {
+        ItemStack item = creerItem(arme, instance);
+        marqueur.marquerCommeDonAdministrateur(item);
         return item;
     }
 
@@ -97,12 +104,46 @@ public final class FabriqueDItemsDArmes {
                 .toList();
     }
 
+    private void appliquerLeCustomModelData(ItemMeta meta, IdentifiantArme identifiant) {
+        int valeur = switch (identifiant) {
+            case LIFESTEAL_SWORD -> 1;
+            case GOD_SWORD -> 2;
+            case FIRE_SWORD -> 3;
+            case WARDEN_SWORD -> 4;
+            case WITHER_SWORD -> 5;
+            case ENDERDRAGON_SWORD -> 6;
+            case SPEAR, ARC_EXPLOSIF, MACE, LAVA_CROSSBOW, BATTLE_AXE -> 1;
+            case TRIDENT_DE_ZEUS -> {
+                return;
+            }
+        };
+
+        try {
+            Method getter = meta.getClass().getMethod("getCustomModelDataComponent");
+            Object composant = getter.invoke(meta);
+            Method setFloats = composant.getClass().getMethod("setFloats", List.class);
+            setFloats.invoke(composant, List.of((float) valeur));
+
+            for (Method method : meta.getClass().getMethods()) {
+                if (method.getName().equals("setCustomModelDataComponent")
+                        && method.getParameterCount() == 1
+                        && method.getParameterTypes()[0].isAssignableFrom(composant.getClass())) {
+                    method.invoke(meta, composant);
+                    return;
+                }
+            }
+
+            meta.setCustomModelData(valeur);
+        } catch (NoSuchMethodException | IllegalAccessException | InvocationTargetException
+                 | SecurityException exception) {
+            meta.setCustomModelData(valeur);
+        }
+    }
+
     private void appliquerLesEnchantementsInitiaux(ItemMeta meta, IdentifiantArme identifiant) {
         ParametresArmes parametres = configuration.parametresDesArmes();
         switch (identifiant) {
-            case GOD_SWORD -> meta.addEnchant(Enchantment.SHARPNESS, parametres.godSword().sharpnessInitiale(), true);
             case TRIDENT_DE_ZEUS -> meta.addEnchant(Enchantment.RIPTIDE, parametres.tridentDeZeus().niveauDeRiptide(), true);
-            case FIRE_SWORD -> meta.addEnchant(Enchantment.FIRE_ASPECT, parametres.fireSword().niveauDeFireAspect(), true);
             default -> {
             }
         }

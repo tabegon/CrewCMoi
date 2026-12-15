@@ -13,12 +13,14 @@ public final class MarqueurDArme {
 
     private final NamespacedKey cleDeLIdentifiant;
     private final NamespacedKey cleDeLInstance;
+    private final NamespacedKey cleDuDonAdministrateur;
     private final Plugin plugin;
 
     public MarqueurDArme(Plugin plugin) {
         this.plugin = plugin;
         this.cleDeLIdentifiant = new NamespacedKey(plugin, "arme_id");
         this.cleDeLInstance = new NamespacedKey(plugin, "arme_instance");
+        this.cleDuDonAdministrateur = new NamespacedKey(plugin, "arme_don_administrateur");
     }
 
     public void marquer(ItemStack item, IdentifiantArme identifiant, UUID instance) {
@@ -27,6 +29,17 @@ public final class MarqueurDArme {
         conteneur.set(cleDeLIdentifiant, PersistentDataType.STRING, identifiant.cleTechnique());
         conteneur.set(cleDeLInstance, PersistentDataType.STRING, instance.toString());
         item.setItemMeta(meta);
+    }
+
+    public void marquerCommeDonAdministrateur(ItemStack item) {
+        ItemMeta meta = item.getItemMeta();
+        meta.getPersistentDataContainer().set(cleDuDonAdministrateur, PersistentDataType.BYTE, (byte) 1);
+        item.setItemMeta(meta);
+    }
+
+    public boolean estUnDonAdministrateur(ItemStack item) {
+        if (item == null || !item.hasItemMeta()) return false;
+        return item.getItemMeta().getPersistentDataContainer().has(cleDuDonAdministrateur, PersistentDataType.BYTE);
     }
 
     public NamespacedKey cleDuGroupeDeCooldown(IdentifiantArme identifiant) {

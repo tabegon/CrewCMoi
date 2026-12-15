@@ -5,6 +5,7 @@ import fr.crewcmoi.dtplugin.message.CleDeMessage;
 import fr.crewcmoi.dtplugin.message.FormateurDeDuree;
 import fr.crewcmoi.dtplugin.message.GestionnaireDeMessages;
 import fr.crewcmoi.dtplugin.pvp.GestionnairePvp;
+import fr.crewcmoi.dtplugin.pvp.GestionnaireDeConfiance;
 import java.time.Duration;
 import java.util.Map;
 import java.util.Optional;
@@ -26,20 +27,28 @@ public final class PvpListener implements Listener {
     private final GestionnairePvp pvp;
     private final GestionnaireDeMessages messages;
     private final GestionnaireDeCooldown cooldowns;
+    private final GestionnaireDeConfiance confiance;
 
-    public PvpListener(GestionnairePvp pvp, GestionnaireDeMessages messages, GestionnaireDeCooldown cooldowns) {
+    public PvpListener(GestionnairePvp pvp, GestionnaireDeMessages messages, GestionnaireDeCooldown cooldowns,
+                       GestionnaireDeConfiance confiance) {
         this.pvp = pvp;
         this.messages = messages;
         this.cooldowns = cooldowns;
+        this.confiance = confiance;
     }
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     public void quandUneEntiteEstBlessee(EntityDamageByEntityEvent evenement) {
-        if (evenement.getEntity() instanceof Player victime && !pvp.pvpEstActif()) {
+        if (evenement.getEntity() instanceof Player victime) {
             Optional<Player> responsable = trouverLeJoueurResponsable(evenement.getDamager());
             if (responsable.isPresent() && !responsable.get().equals(victime)) {
-                evenement.setCancelled(true);
-                prevenirQueLePvpEstDesactive(responsable.get());
+                if (confiance.estTrusted(responsable.get(), victime)) {
+                    evenement.setCancelled(true);
+                } else if (!pvp.pvpEstActifPour(responsable.get().getUniqueId())
+                        || !pvp.pvpEstActifPour(victime.getUniqueId())) {
+                    evenement.setCancelled(true);
+                    prevenirQueLePvpEstDesactive(responsable.get());
+                }
             }
         }
     }

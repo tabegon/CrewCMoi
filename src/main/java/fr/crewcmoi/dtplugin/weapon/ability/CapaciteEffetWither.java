@@ -1,7 +1,6 @@
 package fr.crewcmoi.dtplugin.weapon.ability;
 
 import fr.crewcmoi.dtplugin.config.ConfigurationCourante;
-import fr.crewcmoi.dtplugin.config.ParametresArmes;
 import fr.crewcmoi.dtplugin.cooldown.ConversionsDeTemps;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -10,6 +9,8 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
 public final class CapaciteEffetWither implements CapaciteSurCoup {
+
+    private static final java.util.concurrent.ThreadLocalRandom ALEATOIRE = java.util.concurrent.ThreadLocalRandom.current();
 
     private final ConfigurationCourante configuration;
 
@@ -25,9 +26,10 @@ public final class CapaciteEffetWither implements CapaciteSurCoup {
     @Override
     public void apresUnCoup(EntityDamageByEntityEvent evenement, Player attaquant) {
         if (evenement.getEntity() instanceof LivingEntity cible) {
-            ParametresArmes.WitherSword parametres = configuration.parametresDesArmes().witherSword();
-            int dureeEnTicks = (int) ConversionsDeTemps.secondesEnTicks(parametres.dureeDuWitherEnSecondes());
-            cible.addPotionEffect(new PotionEffect(PotionEffectType.WITHER, dureeEnTicks, parametres.niveauDuWither() - 1));
+            if (ALEATOIRE.nextDouble() < 0.10) {
+                int dureeEnTicks = (int) ConversionsDeTemps.secondesEnTicks(2);
+                cible.addPotionEffect(new PotionEffect(PotionEffectType.WITHER, dureeEnTicks, 1));
+            }
         }
     }
 }

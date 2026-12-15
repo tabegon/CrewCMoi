@@ -49,6 +49,7 @@ public final class EffetsVisuels {
     }
 
     public void jouerZoneDeSouffle(Location centre, double rayon) {
-        centre.getWorld().spawnParticle(Particle.PORTAL, centre, 60, rayon / 2, 0.5, rayon / 2, 0.1);
+        centre.getWorld().spawnParticle(Particle.PORTAL, centre, 150, rayon / 2, 0.8, rayon / 2, 0.15);
+        centre.getWorld().spawnParticle(Particle.DRAGON_BREATH, centre, 90, rayon / 2, 0.6, rayon / 2, 0.02);
     }
 }

@@ -32,6 +32,31 @@ public final class DistributeurDArmes {
         return enregistrerPuisRemettre(arme, destinataire, nomDeLAdministrateur);
     }
 
+    public ResultatDeDistribution distribuerForce(IdentifiantArme arme, Player destinataire, String nomDeLAdministrateur) {
+        if (destinataire.getInventory().firstEmpty() < 0) {
+            return ResultatDeDistribution.INVENTAIRE_PLEIN;
+        }
+        UUID instance = UUID.randomUUID();
+        EnregistrementDeCraft fiche = new EnregistrementDeCraft(arme, instance, destinataire.getUniqueId(),
+                destinataire.getName(), System.currentTimeMillis(), destinataire.getUniqueId());
+        ResultatDeCraft resultat = registre.enregistrerLeCraft(fiche);
+        if (resultat == ResultatDeCraft.ENREGISTRE) {
+            remettreLArme(arme, instance, destinataire, nomDeLAdministrateur);
+            return ResultatDeDistribution.DISTRIBUEE;
+        }
+        if (resultat == ResultatDeCraft.DEJA_FABRIQUEE) {
+            remettreUneCopieSansRemplacerLeRegistre(arme, destinataire, nomDeLAdministrateur);
+            return ResultatDeDistribution.DISTRIBUEE;
+        }
+        return ResultatDeDistribution.ERREUR_DE_SAUVEGARDE;
+    }
+
+    private void remettreUneCopieSansRemplacerLeRegistre(IdentifiantArme arme, Player destinataire, String administrateur) {
+        destinataire.getInventory().addItem(fabrique.creerItemAdministrateur(configuration.arme(arme), UUID.randomUUID()));
+        journal.warning("Don administrateur hors événement : " + arme.cleTechnique() + " donnée à "
+                + destinataire.getName() + " par " + administrateur);
+    }
+
     private ResultatDeDistribution enregistrerPuisRemettre(IdentifiantArme arme, Player destinataire,
                                                            String nomDeLAdministrateur) {
         UUID instance = UUID.randomUUID();
