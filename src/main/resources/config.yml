@@ -1,67 +1,11 @@
-tab:
-  header: "\n    \n \n &6&lᴇᴠᴇɴᴛ ᴇɴ ᴄᴏᴜʀꜱ : ʜᴀʟʟᴏᴡᴇᴇɴ \n"
-  footer: ''
-database:
-  type: sqlite
-roles:
-  fonda:
-    luckperms-group: fonda
-    luckperms-weight: 1000
-    prefix: '§f '
-    permission: crew.role.fonda
-  dev:
-    luckperms-group: dev
-    luckperms-weight: 900
-    prefix: '§f '
-    permission: crew.role.dev
-  mod:
-    luckperms-group: mod
-    luckperms-weight: 800
-    prefix: '§f '
-    permission: crew.role.mod
-  vip:
-    luckperms-group: vip
-    luckperms-weight: 700
-    prefix: '§f '
-    permission: crew.role.vip
-  tester:
-    luckperms-group: tester
-    luckperms-weight: 500
-    prefix: '§f '
-    permission: crew.role.tester
-  youtubeur:
-    luckperms-group: youtubeur
-    luckperms-weight: 600
-    prefix: '§f '
-    permission: crew.role.youtubeur
-  player:
-    luckperms-group: player
-    luckperms-weight: 100
-    prefix: '§f '
-    permission: crew.role.player
-web:
-  enabled: true
-  port: 48961
-  bind-address: 0.0.0.0
+event:
+  duration-hours: 72
 
-claims:
-  stealable-items:
-    - MACE
-    - CREEPER_HEAD
-    - CREEPER_WALL_HEAD
-    - DRAGON_HEAD
-    - DRAGON_WALL_HEAD
-    - PIGLIN_HEAD
-    - PIGLIN_WALL_HEAD
-    - PLAYER_HEAD
-    - PLAYER_WALL_HEAD
-    - SKELETON_SKULL
-    - SKELETON_WALL_SKULL
-    - WITHER_SKELETON_SKULL
-    - WITHER_SKELETON_WALL_SKULL
-    - ZOMBIE_HEAD
-    - ZOMBIE_WALL_HEAD
-    - HEAVY_CORE
-    - ELYTRA
-    - TOTEM_OF_UNDYING
-    - DRAGON_EGG
+pvp:
+  delay-seconds: 1800
+
+tracking:
+  refresh-interval-ticks: 20
+
+persistence:
+  database-file: dtplugin.db

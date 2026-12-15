@@ -1,0 +1,263 @@
+weapons:
+  lifesteal_sword:
+    name: "<red><bold>Lifesteal Sword"
+    material: NETHERITE_SWORD
+    rename-item: true
+    description:
+      - "<gray>Speed permanent pour son détenteur."
+      - "<gray>Chaque joueur éliminé vole un cœur."
+    craft:
+      shape:
+        - "RHR"
+        - "HAH"
+        - "RGR"
+      ingredients:
+        R: REDSTONE_BLOCK
+        H: PLAYER_HEAD
+        A: ENCHANTED_GOLDEN_APPLE
+        G: GHAST_TEAR
+    speed-level: 1
+    max-extra-hearts: 10
+
+  god_sword:
+    name: "<gold><bold>God Sword"
+    material: NETHERITE_SWORD
+    rename-item: true
+    description:
+      - "<gray>Sharpness croissante à chaque élimination."
+      - "<gray>Perd des niveaux lorsque son détenteur meurt."
+    craft:
+      shape:
+        - "HGH"
+        - "GTG"
+        - "HGH"
+      ingredients:
+        H: PLAYER_HEAD
+        G: GOLD_BLOCK
+        T: TOTEM_OF_UNDYING
+    initial-sharpness: 5
+    max-sharpness: 10
+    sharpness-gain-per-kill: 1
+    sharpness-loss-on-death: 2
+
+  arc_explosif:
+    name: "<dark_red><bold>Arc Explosif"
+    material: BOW
+    rename-item: true
+    description:
+      - "<gray>Les flèches explosent à l'impact."
+      - "<gray>Plus le tir est lointain, plus les dégâts augmentent."
+    craft:
+      shape:
+        - "PHS"
+        - "HTS"
+        - "PHS"
+      ingredients:
+        P: GUNPOWDER
+        H: PLAYER_HEAD
+        S: STRING
+        T: TNT
+    base-damage: 4.0
+    damage-per-block: 0.25
+    max-damage: 24.0
+    explosion-radius: 3.0
+
+  trident_de_zeus:
+    name: "<aqua><bold>Trident de Zeus"
+    material: TRIDENT
+    rename-item: true
+    description:
+      - "<gray>Riptide et dégâts augmentés."
+      - "<gray>Clic droit : lance le trident et invoque un éclair."
+    craft:
+      shape:
+        - "PLP"
+        - "SCS"
+        - "PLP"
+      ingredients:
+        P: PRISMARINE_SHARD
+        L: LIGHTNING_ROD
+        S: NAUTILUS_SHELL
+        C: HEART_OF_THE_SEA
+    riptide-level: 3
+    damage-multiplier: 1.3
+    throw-cooldown: 8
+    throw-speed: 2.5
+
+  mace:
+    name: "<dark_gray><bold>Mace Légendaire"
+    material: MACE
+    rename-item: false
+    description:
+      - "<gray>Compatible avec Wind Burst."
+      - "<gray>Coup écrasant limité par un cooldown."
+    craft:
+      shape:
+        - "WCW"
+        - "IRI"
+        - "WHW"
+      ingredients:
+        W: WIND_CHARGE
+        C: HEAVY_CORE
+        I: COPPER_INGOT
+        R: BREEZE_ROD
+        H: PLAYER_HEAD
+    cooldown: 30
+
+  lava_crossbow:
+    name: "<gold><bold>Lava Crossbow"
+    material: CROSSBOW
+    rename-item: true
+    description:
+      - "<gray>Fabricable uniquement dans le Nether."
+      - "<gray>Impact explosif et brûlure de lave."
+    craft:
+      environment: NETHER
+      shape:
+        - "MBM"
+        - "HXH"
+        - "MWH"
+      ingredients:
+        M: MAGMA_CREAM
+        B: BLAZE_ROD
+        H: PLAYER_HEAD
+        X: CROSSBOW
+        W: NETHER_WART
+    explosion-radius: 3.0
+    explosion-damage: 8.0
+    fire-seconds: 6
+
+  battle_axe:
+    name: "<dark_purple><bold>Battle Axe"
+    material: NETHERITE_AXE
+    rename-item: true
+    description:
+      - "<gray>Un coup critique peut étourdir l'ennemi."
+    craft:
+      shape:
+        - "IHH"
+        - "ISH"
+        - "BBB"
+      ingredients:
+        I: IRON_BLOCK
+        H: PLAYER_HEAD
+        S: SKELETON_SKULL
+        B: BONE
+    stun-duration-seconds: 1.0
+    cooldown: 10
+
+  fire_sword:
+    name: "<red><bold>Fire Sword"
+    material: NETHERITE_SWORD
+    rename-item: true
+    description:
+      - "<gray>Fire Aspect II, Fire Resistance II et Speed II."
+    craft:
+      shape:
+        - "FHF"
+        - "HPH"
+        - "FRF"
+      ingredients:
+        F: FIRE_CHARGE
+        H: PLAYER_HEAD
+        P: BLAZE_POWDER
+        R: BLAZE_ROD
+    fire-aspect-level: 2
+    fire-resistance-level: 2
+    speed-level: 2
+
+  warden_sword:
+    name: "<dark_aqua><bold>Warden Sword"
+    material: NETHERITE_SWORD
+    rename-item: true
+    description:
+      - "<gray>Maj + clic droit : invoque un Warden."
+      - "<gray>Clic droit : Warden Beam."
+    craft:
+      shape:
+        - "HDH"
+        - "TAC"
+        - "HDH"
+      ingredients:
+        H: PLAYER_HEAD
+        D: DISC_FRAGMENT_5
+        T: SILENCE_ARMOR_TRIM_SMITHING_TEMPLATE
+        A: ENCHANTED_GOLDEN_APPLE
+        C: SCULK_CATALYST
+    warden-duration: 20
+    summon-cooldown: 90
+    beam-cooldown: 12
+    beam-damage: 12.0
+    beam-range: 20.0
+
+  wither_sword:
+    name: "<dark_gray><bold>Wither Sword"
+    material: NETHERITE_SWORD
+    rename-item: true
+    description:
+      - "<gray>Applique Wither, Force II et Speed I."
+      - "<gray>Clic droit : envoie un Wither Skull."
+    craft:
+      shape:
+        - "HRH"
+        - "ISI"
+        - "HRH"
+      ingredients:
+        H: PLAYER_HEAD
+        R: WITHER_ROSE
+        I: NETHERITE_INGOT
+        S: NETHER_STAR
+    wither-seconds: 5
+    wither-level: 1
+    strength-level: 2
+    speed-level: 1
+    skull-range: 20.0
+    skull-cooldown: 6
+
+  enderdragon_sword:
+    name: "<light_purple><bold>Enderdragon Sword"
+    material: NETHERITE_SWORD
+    rename-item: true
+    description:
+      - "<gray>Force II."
+      - "<gray>Clic droit : dash."
+      - "<gray>Maj + clic droit : Dragon Breath."
+    craft:
+      shape:
+        - "PEP"
+        - "EDE"
+        - "PSP"
+      ingredients:
+        P: PURPUR_BLOCK
+        E: ENDER_EYE
+        D: DRAGON_EGG
+        S: NETHERITE_SWORD
+    strength-level: 2
+    dash-strength: 1.8
+    dash-cooldown: 6
+    breath-cooldown: 15
+    breath-damage: 3.0
+    breath-radius: 3.0
+    breath-duration-seconds: 5
+    breath-range: 20.0
+
+  spear:
+    name: "<green><bold>Spear Légendaire"
+    material: DIAMOND_SPEAR
+    rename-item: false
+    description:
+      - "<gray>Enchantable, dégâts légèrement augmentés."
+      - "<gray>Clic droit : Lunge."
+    craft:
+      shape:
+        - "DDD"
+        - "SHS"
+        - "SSS"
+      ingredients:
+        D: DIAMOND
+        S: STICK
+        H: PLAYER_HEAD
+    damage-multiplier: 1.15
+    lunge-cooldown: 5
+    lunge-strength: 1.6
+    lunge-damage: 6.0

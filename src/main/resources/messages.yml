@@ -1,411 +1,94 @@
-prefix: '&8[&6ᴄʀᴇᴡᴄᴍᴏɪ&8] &r'
-general:
-  no-permission: '&cᴘᴇʀᴍɪꜱꜱɪᴏɴ ʀᴇꜰᴜꜱᴇᴇ.'
-  player-only: '&cʀᴇꜱᴇʀᴠᴇ ᴀᴜx ᴊᴏᴜᴇᴜʀꜱ.'
-  player-not-found: '&cᴊᴏᴜᴇᴜʀ ɪɴᴛʀᴏᴜᴠᴀʙʟᴇ.'
-  invalid-amount: '&cᴍᴏɴᴛᴀɴᴛ ɪɴᴠᴀʟɪᴅᴇ.'
-balance:
-  self: '&7ꜱᴏʟᴅᴇ : &a{amount}'
-  other: '&7ꜱᴏʟᴅᴇ ᴅᴇ &e{player}&7 : &a{amount}'
-money:
-  usage: '&cᴜꜱᴀɢᴇ : /ᴍᴏɴᴇʏ <ᴀᴅᴅ|ʀᴇᴍᴏᴠᴇ|ꜱᴇᴛ> <ᴊᴏᴜᴇᴜʀ> <ᴍᴏɴᴛᴀɴᴛ>'
-  add-success: '&aᴀᴊᴏᴜᴛᴇ &e{amount}&a ᴀ &e{player}&a.'
-  add-received: '&aᴠᴏᴜꜱ ᴀᴠᴇᴢ ʀᴇᴄᴜ &e{amount}&a !'
-  remove-success: '&aʀᴇᴛɪʀᴇ &e{amount}&a ᴀ &e{player}&a.'
-  remove-received: '&cᴏɴ ᴠᴏᴜꜱ ᴀ ʀᴇᴛɪʀᴇ &e{amount}&c.'
-  remove-not-enough: '&c{player} ɴ''ᴀ ᴘᴀꜱ ᴀꜱꜱᴇᴢ ᴅ''ᴀʀɢᴇɴᴛ.'
-  set-success: '&aꜱᴏʟᴅᴇ ᴅᴇ &e{player}&a ᴅᴇꜰɪɴɪ ᴀ &e{amount}&a.'
-  set-received: '&eᴠᴏᴛʀᴇ ꜱᴏʟᴅᴇ ᴇꜱᴛ ᴍᴀɪɴᴛᴇɴᴀɴᴛ {amount}.'
-baltop:
-  title: '&6&lᴄʟᴀꜱꜱᴇᴍᴇɴᴛ ᴅᴇꜱ ʀɪᴄʜᴇꜱꜱᴇꜱ'
-sell:
-  gui-title: '&2&lᴠᴇɴᴛᴇ ᴅ''ᴏʙᴊᴇᴛꜱ'
-  success: '&aᴠᴇɴᴅᴜ &e{count} ᴏʙᴊᴇᴛ(ꜱ)&a ᴘᴏᴜʀ &e{amount}&a.'
-  nothing-sold: '&cᴀᴜᴄᴜɴ ᴏʙᴊᴇᴛ ᴠᴇɴᴅᴀʙʟᴇ ᴛʀᴏᴜᴠᴇ.'
-pay:
-  usage: '&cᴜꜱᴀɢᴇ : /ᴘᴀʏ <ᴊᴏᴜᴇᴜʀ> <ᴍᴏɴᴛᴀɴᴛ>'
-  invalid-amount: '&cᴍᴏɴᴛᴀɴᴛ ɪɴᴠᴀʟɪᴅᴇ.'
-  self: '&cɪᴍᴘᴏꜱꜱɪʙʟᴇ ᴅᴇ ᴠᴏᴜꜱ ᴘᴀʏᴇʀ ᴠᴏᴜꜱ-ᴍᴇᴍᴇ.'
-  not-enough-money: '&cꜰᴏɴᴅꜱ ɪɴꜱᴜꜰꜰɪꜱᴀɴᴛꜱ.'
-  sent: '&aᴇɴᴠᴏʏᴇ &e{amount}&a ᴀ &e{player}&a.'
-  received: '&aᴠᴏᴜꜱ ᴀᴠᴇᴢ ʀᴇᴄᴜ &e{amount}&a ᴅᴇ &e{player}&a !'
-ah:
-  gui-title: '&8&lʜᴏᴛᴇʟ ᴅᴇꜱ ᴠᴇɴᴛᴇꜱ'
-  usage: '&cᴜꜱᴀɢᴇ : /ᴀʜ ᴏᴜ /ᴀʜ ꜱᴇʟʟ <ᴘʀɪx>'
-  invalid-price: '&cᴍᴏɴᴛᴀɴᴛ ɪɴᴠᴀʟɪᴅᴇ.'
-  price-too-low: '&cᴘʀɪx ᴍɪɴɪᴍᴜᴍ : {amount}.'
-  no-item-in-hand: '&cᴛᴇɴᴇᴢ ᴜɴ ᴏʙᴊᴇᴛ ᴇɴ ᴍᴀɪɴ.'
-  listed: '&aᴍɪꜱ ᴇɴ ᴠᴇɴᴛᴇ ᴘᴏᴜʀ &e{amount}&a !'
-  bought: '&aᴀᴄʜᴀᴛ ʀᴇᴜꜱꜱɪ !'
-  cancelled: '&aᴀɴɴᴏɴᴄᴇ ʀᴇᴛɪʀᴇᴇ.'
-  not-enough-money: '&cꜰᴏɴᴅꜱ ɪɴꜱᴜꜰꜰɪꜱᴀɴᴛꜱ.'
-  inventory-full: '&cɪɴᴠᴇɴᴛᴀɪʀᴇ ᴘʟᴇɪɴ.'
-  own-item: '&cᴠᴏᴜꜱ ɴᴇ ᴘᴏᴜᴠᴇᴢ ᴘᴀꜱ ᴀᴄʜᴇᴛᴇʀ ᴠᴏᴛʀᴇ ᴀɴɴᴏɴᴄᴇ.'
-  not-found: '&cᴀɴɴᴏɴᴄᴇ ɪɴᴅɪꜱᴘᴏɴɪʙʟᴇ.'
-combat-log:
-  tagged: '&cᴠᴏᴜꜱ ᴇᴛᴇꜱ ᴇɴ ᴄᴏᴍʙᴀᴛ !'
-  combat-ended: '&aᴠᴏᴜꜱ ɴ''ᴇᴛᴇꜱ ᴘʟᴜꜱ ᴇɴ ᴄᴏᴍʙᴀᴛ.'
-  action-blocked: '&cɪᴍᴘᴏꜱꜱɪʙʟᴇ ᴇɴ ᴄᴏᴍʙᴀᴛ ! (&e{seconds}ꜱ&c)'
-  opponent-fled: '&e{player}&c ꜱ''ᴇꜱᴛ ᴅᴇᴄᴏɴɴᴇᴄᴛᴇ ᴇᴛ ᴀ ᴇᴛᴇ ᴛᴜᴇ.'
-  actionbar: 'ᴄᴏᴍʙᴀᴛ : {seconds}ꜱ'
-team:
-  gui-title: '&6&lᴇǫᴜɪᴘᴇ'
-bounty:
-  gui-title: '&4&lᴘʀɪᴍᴇꜱ ᴅᴇꜱ ᴊᴏᴜᴇᴜʀꜱ'
-  claimed: '&aᴘʀɪᴍᴇ ʀᴇᴄᴜᴘᴇʀᴇᴇ : &e{amount}&a'
-  server-bounty-applied: '&cʟᴇ ꜱᴇʀᴠᴇᴜʀ ᴘʟᴀᴄᴇ &e{amount}&c ꜱᴜʀ ᴠᴏᴜꜱ !'
-  command:
-    player-only: '&cᴄᴇᴛᴛᴇ ᴄᴏᴍᴍᴀɴᴅᴇ ᴅᴏɪᴛ ᴇᴛʀᴇ ᴇxᴇᴄᴜᴛᴇᴇ ᴘᴀʀ ᴜɴ ᴊᴏᴜᴇᴜʀ.'
-    no-permission: '&cᴘᴇʀᴍɪꜱꜱɪᴏɴ ʀᴇꜰᴜꜱᴇᴇ.'
-    usage: '&cᴜꜱᴀɢᴇ : /ʙᴏᴜɴᴛʏ &7ᴏᴜ&c /ʙᴏᴜɴᴛʏ ᴀᴅᴅ <ᴊᴏᴜᴇᴜʀ> <ᴍᴏɴᴛᴀɴᴛ> [ʀᴀɪꜱᴏɴ]'
-  add:
-    usage: '&cᴜꜱᴀɢᴇ : /ʙᴏᴜɴᴛʏ ᴀᴅᴅ <ᴊᴏᴜᴇᴜʀ> <ᴍᴏɴᴛᴀɴᴛ> [ʀᴀɪꜱᴏɴ]'
-    positive-amount: '&cʟᴇ ᴍᴏɴᴛᴀɴᴛ ᴅᴏɪᴛ ᴇᴛʀᴇ ᴜɴ ɴᴏᴍʙʀᴇ ᴘᴏꜱɪᴛɪꜰ.'
-    self: '&cᴠᴏᴜꜱ ɴᴇ ᴘᴏᴜᴠᴇᴢ ᴘᴀꜱ ᴘʟᴀᴄᴇʀ ᴅᴇ ᴘʀɪᴍᴇ ꜱᴜʀ ᴠᴏᴜꜱ-ᴍᴇᴍᴇ.'
-  claimed-kill: '&a+ &e{amount}&a ᴇɴ ᴛᴜᴀɴᴛ &e{player}&a'
-  server-malus: '&cʟᴇ ꜱᴇʀᴠᴇᴜʀ ᴘʟᴀᴄᴇ ᴜɴᴇ ᴘʀɪᴍᴇ ᴅᴇ &e{bounty}&c ꜱᴜʀ ᴠᴏᴜꜱ !'
-  invalid-amount: '&cᴍᴏɴᴛᴀɴᴛ ɪɴᴠᴀʟɪᴅᴇ : {amount}'
-  placed: '&aᴠᴏᴜꜱ ᴀᴠᴇᴢ ᴘʟᴀᴄᴇ ᴜɴᴇ ᴘʀɪᴍᴇ ᴅᴇ &e{amount}&a ꜱᴜʀ &e{player}&a !'
-  received: '&c{player} ᴀ ᴘʟᴀᴄᴇ ᴜɴᴇ ᴘʀɪᴍᴇ ᴅᴇ &e{amount}&c ꜱᴜʀ ᴠᴏᴜꜱ !{reason}'
-  not-enough-money: '&cꜰᴏɴᴅꜱ ɪɴꜱᴜꜰꜰɪꜱᴀɴᴛꜱ ᴘᴏᴜʀ &e{amount}&c.'
-  bad-luck-tier1: '&cᴍᴀʟᴜꜱ ᴘᴠᴘ : ʟᴀ ʀᴇ́ᴅᴜᴄᴛɪᴏɴ ᴅᴇ ᴅᴇ́ɢᴀ̂ᴛꜱ ᴅᴇ́ᴘᴇɴᴅ ᴅᴜ ɢʀᴏᴜᴘᴇ ᴘᴠᴘ ᴅᴇ ʟᴀ ᴄɪʙʟᴇ (5 à 20%).'
-  bad-luck-tier2: '&cᴍᴀʟᴜꜱ ᴘᴠᴘ : ʟᴀ ʀᴇ́ᴅᴜᴄᴛɪᴏɴ ᴅᴇ ᴅᴇ́ɢᴀ̂ᴛꜱ ᴅᴇ́ᴘᴇɴᴅ ᴅᴜ ɢʀᴏᴜᴘᴇ ᴘᴠᴘ ᴅᴇ ʟᴀ ᴄɪʙʟᴇ (10 à 40%).'
-  bad-luck-tier3: '&4ᴍᴀʟᴜꜱ ᴘᴠᴘ : ʟᴀ ʀᴇ́ᴅᴜᴄᴛɪᴏɴ ᴅᴇ ᴅᴇ́ɢᴀ̂ᴛꜱ ᴅᴇ́ᴘᴇɴᴅ ᴅᴜ ɢʀᴏᴜᴘᴇ ᴘᴠᴘ ᴅᴇ ʟᴀ ᴄɪʙʟᴇ (15 à 60%).'
-  malus:
-    removed: '&aʟᴇ ᴍᴀʟᴜꜱ ᴅᴇ ᴘʀɪᴍᴇ ᴀ ᴇᴛᴇ ʀᴇᴛɪʀᴇ.'
-    health-reduced: '&cᴠᴏᴛʀᴇ ᴠɪᴇ ᴍᴀxɪᴍᴀʟᴇ ᴀ ᴇᴛᴇ ʀᴇᴅᴜɪᴛᴇ ᴇɴ ʀᴀɪꜱᴏɴ ᴅᴜ ᴍᴀʟᴜꜱ ᴅᴇ ᴘʀɪᴍᴇ.'
-    health-restored: '&aᴠᴏᴛʀᴇ ᴠɪᴇ ᴍᴀxɪᴍᴀʟᴇ ᴀ ᴇᴛᴇ ʀᴇꜱᴛᴀᴜʀᴇᴇ.'
-coin-item:
-  redeemed: '&a+ &e{amount}&a !'
-  itemsadder-id: server:ccoin
-tpa:
-  usage-tpa: '&cᴜꜱᴀɢᴇ : /ᴛᴘᴀ <ᴊᴏᴜᴇᴜʀ>'
-  usage-tpahere: '&cᴜꜱᴀɢᴇ : /ᴛᴘᴀʜᴇʀᴇ <ᴊᴏᴜᴇᴜʀ>'
-  self: '&cɪᴍᴘᴏꜱꜱɪʙʟᴇ ᴀᴠᴇᴄ ᴠᴏᴜꜱ-ᴍᴇᴍᴇ.'
-  sent: '&aᴅᴇᴍᴀɴᴅᴇ ᴇɴᴠᴏʏᴇᴇ ᴀ &e{player}&a.'
-  sent-here: '&aᴅᴇᴍᴀɴᴅᴇ ᴇɴᴠᴏʏᴇᴇ ᴀ &e{player}&a.'
-  received: '&e{player} &aꜱᴏᴜʜᴀɪᴛᴇ ꜱᴇ ᴛᴇʟᴇᴘᴏʀᴛᴇʀ ᴀ ᴠᴏᴜꜱ.'
-  received-here: '&e{player} &aꜱᴏᴜʜᴀɪᴛᴇ ᴠᴏᴜꜱ ᴛᴇʟᴇᴘᴏʀᴛᴇʀ ᴀ ʟᴜɪ.'
-  accept-button: '&a&l[ᴛᴇʟᴇᴘᴏʀᴛᴇʀ]'
-  no-request: '&cᴀᴜᴄᴜɴᴇ ᴅᴇᴍᴀɴᴅᴇ ᴇɴ ᴀᴛᴛᴇɴᴛᴇ.'
-  requester-offline: '&cᴊᴏᴜᴇᴜʀ ʜᴏʀꜱ ʟɪɢɴᴇ.'
-  accepted-requester: '&e{player} &aᴀ ᴀᴄᴄᴇᴘᴛᴇ.'
-  accepted-target: '&aᴛᴇʟᴇᴘᴏʀᴛᴀᴛɪᴏɴ ᴀᴄᴄᴇᴘᴛᴇᴇ.'
-  expired-requester: '&cᴅᴇᴍᴀɴᴅᴇ ᴀ &e{player}&c ᴇxᴘɪʀᴇᴇ.'
-  expired-target: '&cᴅᴇᴍᴀɴᴅᴇ ᴅᴇ &e{player}&c ᴇxᴘɪʀᴇᴇ.'
-  target-in-combat: '&c{player} ᴇꜱᴛ ᴇɴ ᴄᴏᴍʙᴀᴛ.'
-  moving-in-combat: '&c{player} ᴇꜱᴛ ᴇɴ ᴄᴏᴍʙᴀᴛ, ᴀɴɴᴜʟᴇ.'
-  arena-blocked: '&cʟᴇꜱ ᴛᴇʟᴇᴘᴏʀᴛᴀᴛɪᴏɴꜱ ᴘᴀʀ /ᴛᴘᴀ ᴇᴛ /ᴛᴘᴀʜᴇʀᴇ ꜱᴏɴᴛ ɪɴᴛᴇʀᴅɪᴛᴇꜱ ᴅᴀɴꜱ ʟ’ᴀʀᴇɴᴇ.'
-  accept-hover: ᴄʟɪǫᴜᴇᴢ ᴘᴏᴜʀ ᴀᴄᴄᴇᴘᴛᴇʀ
-duel:
-  usage: '&cᴜꜱᴀɢᴇ : /ᴅᴜᴇʟ <ᴊᴏᴜᴇᴜʀ>'
-  self: '&cɪᴍᴘᴏꜱꜱɪʙʟᴇ ᴅᴇ ꜱᴇ ᴘʀᴏᴠᴏǫᴜᴇʀ ꜱᴏɪ-ᴍᴇᴍᴇ.'
-  no-bet: ᴀᴜᴄᴜɴᴇ
-  sent: '&aᴅᴇᴍᴀɴᴅᴇ ᴅᴇ ᴅᴜᴇʟ ᴇɴᴠᴏʏᴇᴇ ᴀ &e{player}&a.'
-  received: '&e{player}&a ᴠᴏᴜꜱ ᴘʀᴏᴠᴏǫᴜᴇ ᴇɴ ᴅᴜᴇʟ !'
-  received-rules: '&7ᴋᴇᴇᴘɪɴᴠᴇɴᴛᴏʀʏ : {keepinventory} &7| ᴍɪꜱᴇ : {bet} &7| ᴛᴇᴛᴇ : {drophead}'
-  accept-button: '&a&l[ᴀᴄᴄᴇᴘᴛᴇʀ]'
-  deny-button: '&c&l[ʀᴇꜰᴜꜱᴇʀ]'
-  no-request: '&cᴀᴜᴄᴜɴᴇ ᴅᴇᴍᴀɴᴅᴇ ᴅᴇ ᴅᴜᴇʟ ᴇɴ ᴀᴛᴛᴇɴᴛᴇ.'
-  requester-offline: '&cᴄᴇ ᴊᴏᴜᴇᴜʀ ɴ''ᴇꜱᴛ ᴘʟᴜꜱ ᴇɴ ʟɪɢɴᴇ.'
-  already-in-duel: '&cᴄᴇ ᴊᴏᴜᴇᴜʀ ᴇꜱᴛ ᴅᴇᴊᴀ ᴇɴ ᴅᴜᴇʟ.'
-  in-combat: '&cɪᴍᴘᴏꜱꜱɪʙʟᴇ, ᴜɴ ᴅᴇꜱ ᴅᴇᴜx ᴊᴏᴜᴇᴜʀꜱ ᴇꜱᴛ ᴇɴ ᴄᴏᴍʙᴀᴛ.'
-  post-duel-recovery: '&cᴅᴜᴇʟ ɪɴᴅɪꜱᴘᴏɴɪʙʟᴇ ᴘᴇɴᴅᴀɴᴛ ʟᴀ ʀᴇᴄᴜᴘᴇʀᴀᴛɪᴏɴ. ʀᴇꜱᴛᴇ &e{seconds}s&c.'
-  requester-not-enough-money: '&c{player} ɴ''ᴀ ᴘᴀꜱ ᴀꜱᴇᴢ ᴘᴏᴜʀ ᴄᴇᴛᴛᴇ ᴍɪꜱᴇ.'
-  self-not-enough-money: '&cꜰᴏɴᴅꜱ ɪɴꜱᴜꜰꜰɪꜱᴀɴᴛꜱ ᴘᴏᴜʀ ᴄᴇᴛᴛᴇ ᴍɪꜱᴇ.'
-  target-not-enough-money: '&c{player} ɴ''ᴀ ᴘᴀꜱ ᴀꜱᴇᴢ ᴘᴏᴜʀ ᴄᴇᴛᴛᴇ ᴍɪꜱᴇ.'
-  arena-not-configured: '&cᴀʀᴇɴᴇ ᴅᴇ ᴅᴜᴇʟ ɴᴏɴ ᴄᴏɴꜰɪɢᴜʀᴇᴇ.'
-  arena-occupied: '&cᴀʀᴇɴᴇꜱ ᴅᴇ ᴅᴜᴇʟ ᴏᴄᴄᴜᴘᴇᴇꜱ. ʀᴇᴇꜱꜱᴀʏᴇᴢ ᴘʟᴜꜱ ᴛᴀʀᴅ.'
-  accepted-requester: '&e{player} &aᴀ ᴀᴄᴄᴇᴘᴛᴇ ʟᴇ ᴅᴜᴇʟ !'
-  accepted-target: '&aᴠᴏᴜꜱ ᴀꜰꜰʀʀᴏɴᴛʀᴇᴢ &e{player}&a.'
-  denied-target: '&cᴠᴏᴜꜱ ᴀᴠᴇᴢ ʀᴇꜰᴜꜱᴇ ʟᴇ ᴅᴜᴇʟ.'
-  denied-requester: '&e{player} &cᴀ ʀᴇꜰᴜꜱᴇ ᴠᴏᴛʀᴇ ᴅᴜᴇʟ.'
-  expired-requester: '&cᴠᴏᴛʀᴇ ᴅᴇᴍᴀɴᴅᴇ ᴅᴇ ᴅᴜᴇʟ ᴀ &e{player}&c ᴀ ᴇxᴘɪʀᴇ.'
-  expired-target: '&cʟᴀ ᴅᴇᴍᴀɴᴅᴇ ᴅᴇ ᴅᴜᴇʟ ᴅᴇ &e{player}&c ᴀ ᴇxᴘɪʀᴇ.'
-  countdown: '&e&lʟᴇ ᴅᴜᴇʟ ᴄᴏᴍᴍᴇɴᴄᴇ ᴅᴀɴꜱ &c{seconds}&e...'
-  fight: '&a&lᴄᴏᴍʙᴀᴛᴛᴇᴢ !'
-  won: '&a&lᴠɪᴄᴛᴏɪʀᴇ ! &7ᴠᴏᴜꜱ ᴀᴠᴇᴢ ʙᴀᴛᴛᴜ &e{player}&7.'
-  won-forfeit: '&a&lᴠɪᴄᴛᴏɪʀᴇ ᴘᴀʀ ꜰᴏʀꜰᴀɪᴛ ! &7{player} ꜱ''ᴇꜱᴛ ᴅᴇᴄᴏɴɴᴇᴄᴛᴇ.'
-  won-pot: '&aᴠᴏᴜꜱ ʀᴇᴍᴘᴏʀᴛᴇᴢ &e{amount}&a ᴅᴇ ʟᴀ ᴍɪꜱᴇ.'
-  recovery-time: '&7ʀᴇᴛᴏᴜʀ ᴅᴀɴꜱ &e{seconds} ꜱ&7. ʀᴇꜱᴛᴇᴢ ᴇɴ ʀᴇᴄᴜᴘᴇʀᴀᴛɪᴏɴ.'
-  recovery-teleport: '&7ʀᴇᴛᴏᴜʀ ᴀᴜ ᴘᴏɪɴᴛ ᴅᴇ ᴅᴇᴘᴀʀᴛ.'
-  lost: '&c&lᴅᴇꜰᴀɪᴛᴇ... &7{player} ᴠᴏᴜꜱ ᴀ ʙᴀᴛᴛᴜ.'
-  invalid-kit: '&cᴋɪᴛ ᴅᴇ ᴅᴜᴇʟ ɪɴᴠᴀʟɪᴅᴇ.'
-  command:
-    player-only: '&cᴄᴏᴍᴍᴀɴᴅᴇ ʀᴇꜱᴇʀᴠᴇᴇ ᴀᴜx ᴊᴏᴜᴇᴜʀꜱ.'
-  accept:
-    player-only: '&cᴄᴏᴍᴍᴀɴᴅᴇ ʀᴇꜱᴇʀᴠᴇᴇ ᴀᴜx ᴊᴏᴜᴇᴜʀꜱ.'
-  kits:
-    basic:
-      name: ᴋɪᴛ ᴄʟᴀꜱꜱɪǫᴜᴇ
-  accept-hover: ᴄʟɪǫᴜᴇᴢ ᴘᴏᴜʀ ᴀᴄᴄᴇᴘᴛᴇʀ
-  deny-hover: ᴄʟɪǫᴜᴇᴢ ᴘᴏᴜʀ ʀᴇꜰᴜꜱᴇʀ
-home:
-  set-success: '&aʜᴏᴍᴇ ᴅᴇꜰɪɴɪ.'
-  no-home: '&cᴀᴜᴄᴜɴ ʜᴏᴍᴇ. ᴜᴛɪʟɪꜱᴇᴢ /ꜱᴇᴛʜᴏᴍᴇ.'
-  world-missing: '&cᴍᴏɴᴅᴇ ᴅᴜ ʜᴏᴍᴇ ɪɴᴛʀᴏᴜᴠᴀʙʟᴇ.'
-  teleported: '&aᴛᴇʟᴇᴘᴏʀᴛᴇ ᴀ ᴠᴏᴛʀᴇ ʜᴏᴍᴇ.'
-claim:
-  quest-world-disabled: '&cLes claims sont désactivés dans le monde Quest.'
-  success: '&aᴄʜᴜɴᴋ ᴄʟᴀɪᴍ.'
-  already-claimed: '&cᴄʜᴜɴᴋ ᴅᴇᴊᴀ ᴄʟᴀɪᴍ.'
-  limit-reached: '&cʟɪᴍɪᴛᴇ ᴅᴇ ᴄʟᴀɪᴍꜱ ᴀᴛᴛᴇɪɴᴛᴇ.'
-  unclaim-success: '&aᴄʟᴀɪᴍ ꜱᴜᴘᴘʀɪᴍᴇ.'
-  unclaim-error: '&cᴇʀʀᴇᴜʀ, ʀᴇᴇꜱꜱᴀʏᴇᴢ.'
-  not-claimed: '&cᴄʜᴜɴᴋ ɴᴏɴ ᴄʟᴀɪᴍ.'
-  not-owner: '&cᴠᴏᴜꜱ ɴ''ᴇᴛᴇꜱ ᴘᴀꜱ ᴘʀᴏᴘʀɪᴇᴛᴀɪʀᴇ.'
-  trust-success: '&a{player} ᴘᴇᴜᴛ ᴄᴏɴꜱᴛʀᴜɪʀᴇ ɪᴄɪ.'
-  untrust-success: '&a{player} ɴᴇ ᴘᴇᴜᴛ ᴘʟᴜꜱ ᴄᴏɴꜱᴛʀᴜɪʀᴇ ɪᴄɪ.'
-  player-not-found: '&cᴊᴏᴜᴇᴜʀ ɪɴᴛʀᴏᴜᴠᴀʙʟᴇ.'
-  protected: '&cᴄʜᴜɴᴋ ᴘʀᴏᴛᴇɢᴇ ᴘᴀʀ ᴜɴ ᴄʟᴀɪᴍ.'
-  container-item-blocked: '&cᴠᴏᴜꜱ ɴᴇ ᴘᴏᴜᴠᴇᴢ ᴘᴀꜱ ᴠᴏʟᴇʀ ᴄᴇᴛ ᴏʙᴊᴇᴛ ᴅᴀɴꜱ ᴄᴇ ᴄᴏɴᴛᴇɴᴇᴜʀ.'
-  see-enabled: '&aᴀꜰꜰɪᴄʜᴀɢᴇ ᴅᴇꜱ ᴄʟᴀɪᴍꜱ ᴀᴄᴛɪᴠᴇ.'
-  see-disabled: '&7ᴀꜰꜰɪᴄʜᴀɢᴇ ᴅᴇꜱ ᴄʟᴀɪᴍꜱ ᴅᴇꜱᴀᴄᴛɪᴠᴇ.'
-  shop-success: '&aᴄʟᴀɪᴍ ꜱᴜᴘᴘʟᴇᴍᴇɴᴛᴀɪʀᴇ ᴀᴄʜᴇᴛᴇ !'
-  shop-not-enough-money: '&cꜰᴏɴᴅꜱ ɪɴꜱᴜꜰꜰɪꜱᴀɴᴛꜱ.'
-  shop-limit-reached: '&cʟɪᴍɪᴛᴇ ᴅᴇ ᴄʟᴀɪᴍꜱ ᴀᴄʜᴇᴛᴀʙʟᴇꜱ ᴀᴛᴛᴇɪɴᴛᴇ.'
-  sale-started: '&aᴄʟᴀɪᴍ ᴇɴ ᴠᴇɴᴛᴇ ᴘᴏᴜʀ &e{price}&a.'
-  sale-cancelled: '&aᴄʟᴀɪᴍ ʀᴇᴛɪʀᴇ ᴅᴇ ʟᴀ ᴠᴇɴᴛᴇ.'
-  not-for-sale: '&cᴄᴇ ᴄʟᴀɪᴍ ɴ''ᴇꜱᴛ ᴘᴀꜱ ᴇɴ ᴠᴇɴᴛᴇ.'
-  invalid-price: '&cᴘʀɪx ɪɴᴠᴀʟɪᴅᴇ. ᴜᴛɪʟɪꜱᴇᴢ ᴜɴ ᴍᴏɴᴛᴀɴᴛ ᴇɴᴛɪᴇʀ, ꜱᴀɴꜱ ᴠɪʀɢᴜʟᴇ.'
-  buy-success: '&aᴄʟᴀɪᴍ ᴀᴄʜᴇᴛᴇ.'
-  own-claim: '&cᴠᴏᴜꜱ ᴘᴏꜱꜱᴇᴅᴇᴢ ᴅᴇᴊᴀ ᴄᴇ ᴄʟᴀɪᴍ.'
-  not-enough-money: '&cꜰᴏɴᴅꜱ ɪɴꜱᴜꜰꜰɪꜱᴀɴᴛꜱ.'
-  limit-reached-buy: '&cʟɪᴍɪᴛᴇ ᴅᴇ ᴄʟᴀɪᴍꜱ ᴀᴛᴛᴇɪɴᴛᴇ (&e{max}&c).'
-  nearby-own-claim-hint: '&7ᴜɴ ᴄʟᴀɪᴍ ᴇꜱᴛ ᴊᴜꜱᴛᴇ ᴀ ᴄᴏᴛᴇ. ꜰᴀɪᴛᴇꜱ /ᴄʟᴀɪᴍ ꜱᴇᴇ ᴘᴏᴜʀ ᴠᴏɪʀ ꜱᴇꜱ ʟɪᴍɪᴛᴇꜱ.'
-pets:
-  unlocked: '&aᴘᴇᴛ &e{pet}&a ᴅᴇʙʟᴏǫᴜᴇ !'
-  already-owned: '&cᴠᴏᴜꜱ ᴘᴏꜱꜱᴇᴅᴇᴢ ᴅᴇᴊᴀ ᴄᴇ ᴘᴇᴛ.'
-  activated: '&aᴘᴇᴛ &e{pet}&a ᴀᴄᴛɪᴠᴇ !'
-  deactivated: '&cᴘᴇᴛ ᴅᴇꜱᴀᴄᴛɪᴠᴇ.'
-  cooldown-cannot-remove: '&cCe pet ne peut pas être retiré pendant encore {seconds} seconde(s).'
-  mythicmob-error: '&cɪᴍᴘᴏꜱꜱɪʙʟᴇ ᴅ''ɪɴᴠᴏǫᴜᴇʀ ʟᴇ ᴘᴇᴛ &e{pet}&c.'
-  recalled: '&aᴛᴏɴ ᴘᴇᴛ ᴀ ᴇᴛᴇ ʀᴀᴘᴘᴇʟᴇ ᴀ ᴛᴇꜱ ᴄᴏᴛᴇꜱ !'
-  no-active-pet: '&cᴛᴜ ɴ''ᴀꜱ ᴀᴜᴄᴜɴ ᴘᴇᴛ ᴀᴄᴛɪꜰ ᴀ ʀᴀᴘᴘᴇʟᴇʀ.'
-  mythicmob-not-configured: '&cʟᴇ ᴍʏᴛʜɪᴄᴍᴏʙ ᴅᴜ ᴘᴇᴛ &e{pet}&c ɴ''ᴇꜱᴛ ᴘᴀꜱ ᴄᴏɴꜰɪɢᴜʀᴇ.'
-  summon-failed: '&cɪᴍᴘᴏꜱꜱɪʙʟᴇ ᴅ''ɪɴᴠᴏǫᴜᴇʀ ʟᴇ ᴘᴇᴛ.'
-  mythicmob-summon-failed: '&cᴍʏᴛʜɪᴄᴍᴏʙꜱ ɴ''ᴀ ᴘᴀꜱ ʀᴇᴜꜱꜱɪ ᴀ ɪɴᴠᴏǫᴜᴇʀ ʟᴇ ᴘᴇᴛ &e{pet}&c.'
-  recall-item-id: ''
-economy:
-  balancetop:
-    player-only: '&cᴄᴏᴍᴍᴀɴᴅᴇ ʀᴇꜱᴇʀᴠᴇᴇ ᴀᴜx ᴊᴏᴜᴇᴜʀꜱ.'
-  sell:
-    no-permission: '&cᴛᴜ ɴ''ᴀꜱ ᴘᴀꜱ ʟᴀ ᴘᴇʀᴍɪꜱꜱɪᴏɴ ᴅ''ᴜᴛɪʟɪꜱᴇʀ ᴄᴇᴛᴛᴇ ᴄᴏᴍᴍᴀɴᴅᴇ.'
-    prices-reloaded: '&aᴘʀɪᴄᴇꜱ.ʏᴍʟ ʀᴇᴄʜᴀʀɢé, ʟᴇꜱ ᴘʀɪx ᴅᴇ ᴠᴇɴᴛᴇ ꜱᴏɴᴛ à ᴊᴏᴜʀ.'
-    player-only: '&cᴄᴏᴍᴍᴀɴᴅᴇ ʀᴇꜱᴇʀᴠᴇᴇ ᴀᴜx ᴊᴏᴜᴇᴜʀꜱ.'
-    disabled: '&cᴄᴇᴛᴛᴇ ᴄᴏᴍᴍᴀɴᴅᴇ ᴇꜱᴛ ᴅéꜱᴀᴄᴛɪᴠéᴇ. ʀᴇɴᴅᴇᴢ-ᴠᴏᴜꜱ ᴄʜᴇᴢ ʟᴇ ᴘɴᴊ ᴅéᴅɪé ᴇᴛ faites un clic droit dessus pour vendre vos objets.'
-    gui-no-sellable-items: '&8[&6ᴄʀᴇᴡᴄᴍᴏɪ&8] &r&cᴀᴜᴄᴜɴ ᴏʙᴊᴇᴛ ᴠᴇɴᴅᴀʙʟᴇ ᴅᴀɴꜱ ʟᴀ ɢᴜɪ.'
-    gui-sold: '&8[&6ᴄʀᴇᴡᴄᴍᴏɪ&8] &r&aᴠᴇɴᴛᴇ ᴇꜰꜰᴇᴄᴛᴜᴇᴇ : &e{count} ᴏʙᴊᴇᴛ(ꜱ)&a ᴘᴏᴜʀ &e{amount}&a.'
-  pay:
-    player-only: '&cᴄᴇᴛᴛᴇ ᴄᴏᴍᴍᴀɴᴅᴇ ᴅᴏɪᴛ ᴇᴛʀᴇ ᴇxᴇᴄᴜᴛᴇᴇ ᴘᴀʀ ᴜɴ ᴊᴏᴜᴇᴜʀ.'
-    usage: '&cᴜꜱᴀɢᴇ : /ᴘᴀʏ <ᴊᴏᴜᴇᴜʀ> <ᴍᴏɴᴛᴀɴᴛ>'
-    positive-amount: '&cʟᴇ ᴍᴏɴᴛᴀɴᴛ ᴅᴏɪᴛ ᴇᴛʀᴇ ᴜɴ ɴᴏᴍʙʀᴇ ᴘᴏꜱɪᴛɪꜰ.'
-    self: '&cᴠᴏᴜꜱ ɴᴇ ᴘᴏᴜᴠᴇᴢ ᴘᴀꜱ ᴠᴏᴜꜱ ᴘᴀʏᴇʀ ᴠᴏᴜꜱ-ᴍᴇᴍᴇ.'
-    invalid-amount: '&cᴍᴏɴᴛᴀɴᴛ ɪɴᴠᴀʟɪᴅᴇ : {amount}. ᴜᴛɪʟɪꜱᴇᴢ ᴜɴ ᴍᴏɴᴛᴀɴᴛ ᴇɴᴛɪᴇʀ, ꜱᴀɴꜱ ᴠɪʀɢᴜʟᴇ.'
-    not-enough-money: '&cꜰᴏɴᴅꜱ ɪɴꜱᴜꜰꜰɪꜱᴀɴᴛꜱ ᴘᴏᴜʀ &e{amount}&c.'
-    sent: '&aᴇɴᴠᴏʏᴇ &e{amount}&a ᴀ &e{player}&a.'
-    received: '&aᴠᴏᴜꜱ ᴀᴠᴇᴢ ʀᴇᴄᴜ &e{amount}&a ᴅᴇ ʟᴀ ᴘᴀʀᴛ ᴅᴇ &e{player}&a !'
-  money:
-    no-permission: '&cᴘᴇʀᴍɪꜱꜱɪᴏɴ ɪɴꜱᴜꜰꜰɪꜱᴀɴᴛᴇ.'
-    usage: '&cᴜꜱᴀɢᴇ : /ᴍᴏɴᴇʏ <ᴀᴅᴅ|ʀᴇᴍᴏᴠᴇ|ꜱᴇᴛ> <ᴊᴏᴜᴇᴜʀ> <ᴍᴏɴᴛᴀɴᴛ>'
-    positive-amount: '&cʟᴇ ᴍᴏɴᴛᴀɴᴛ ᴅᴏɪᴛ ᴇᴛʀᴇ ᴘᴏꜱɪᴛɪꜰ.'
-    unknown-action: '&cᴀᴄᴛɪᴏɴ ɪɴᴄᴏɴɴᴜᴇ. ᴜᴛɪʟɪꜱᴇᴢ ᴀᴅᴅ, ʀᴇᴍᴏᴠᴇ ᴏᴜ ꜱᴇᴛ.'
-    invalid-amount: '&cᴍᴏɴᴛᴀɴᴛ ɪɴᴠᴀʟɪᴅᴇ : {amount}. ᴜᴛɪʟɪꜱᴇᴢ ᴜɴ ᴍᴏɴᴛᴀɴᴛ ᴇɴᴛɪᴇʀ, ꜱᴀɴꜱ ᴠɪʀɢᴜʟᴇ.'
-    add-success: '&aᴀᴊᴏᴜᴛᴇ &e{amount}&a ᴀ &e{player}&a.'
-    remove-not-enough: '&c{player} ɴ''ᴀ ᴘᴀꜱ ᴀꜱꜱᴇᴢ ᴅ''ᴀʀɢᴇɴᴛ.'
-    remove-success: '&aʀᴇᴛɪʀᴇ &e{amount}&a ᴀ &e{player}&a.'
-    set-success: '&aꜱᴏʟᴅᴇ ᴅᴇ &e{player}&a : &e{amount}&a.'
-  balance:
-    usage: '&cᴄᴇᴛᴛᴇ ᴄᴏᴍᴍᴀɴᴅᴇ ᴅᴏɪᴛ ᴇᴛʀᴇ ᴇxᴇᴄᴜᴛᴇᴇ ᴘᴀʀ ᴜɴ ᴊᴏᴜᴇᴜʀ, ᴏᴜ ᴘʀᴇᴄɪꜱᴇᴢ ᴜɴ ᴘꜱᴇᴜᴅᴏ : /ʙᴀʟᴀɴᴄᴇ <ᴊᴏᴜᴇᴜʀ>'
-    self: '&7ᴠᴏᴛʀᴇ ꜱᴏʟᴅᴇ : &a{amount}'
-    other: '&7ꜱᴏʟᴅᴇ ᴅᴇ &e{player}&7 : &a{amount}'
-  auction:
-    usage: '&cᴜꜱᴀɢᴇ : /ᴀʜ &7ᴏᴜ&c /ᴀʜ ꜱᴇʟʟ <ᴘʀɪx>'
-    sell-usage: '&cᴜꜱᴀɢᴇ : /ᴀʜ ꜱᴇʟʟ <ᴘʀɪx> &7(ᴛᴇɴᴇᴢ ʟ’ᴏʙᴊᴇᴛ ᴇɴ ᴍᴀɪɴ)'
-    help: |
-      &6&lHÔTEL DES VENTES
-      &e/ah &7- Ouvrir l’hôtel des ventes.
-      &e/ah sell <prix> &7- Mettre en vente l’objet tenu en main.
-      &7Exemple : &f/ah sell 1500
-      &e/ah help &7- Afficher cette aide.
-    invalid-price: '&cᴍᴏɴᴛᴀɴᴛ ɪɴᴠᴀʟɪᴅᴇ. ᴜᴛɪʟɪꜱᴇᴢ ᴜɴ ᴍᴏɴᴛᴀɴᴛ ᴇɴᴛɪᴇʀ, ꜱᴀɴꜱ ᴠɪʀɢᴜʟᴇ.'
-    no-item: '&cᴠᴏᴜꜱ ᴅᴇᴠᴇᴢ ᴛᴇɴɪʀ ᴜɴ ᴏʙᴊᴇᴛ ᴇɴ ᴍᴀɪɴ ᴘᴏᴜʀ ʟᴇ ᴍᴇᴛᴛʀᴇ ᴇɴ ᴠᴇɴᴛᴇ.'
-    list-failed: '&cᴜɴᴇ ᴇʀʀᴇᴜʀ ᴇꜱᴛ ꜱᴜʀᴠᴇɴᴜᴇ, ʟ''ᴏʙᴊᴇᴛ ᴠᴏᴜꜱ ᴀ ᴇᴛᴇ ʀᴇɴᴅᴜ.'
-    player-only: '&cᴄᴏᴍᴍᴀɴᴅᴇ ʀᴇꜱᴇʀᴠᴇᴇ ᴀᴜx ᴊᴏᴜᴇᴜʀꜱ.'
-    max-slots: '&cᴠᴏᴜꜱ ᴀᴠᴇᴢ ᴀᴛᴛᴇɪɴᴛ ʟᴀ ʟɪᴍɪᴛᴇ ᴅᴇ &e{max}&c ᴀɴɴᴏɴᴄᴇꜱ ᴇɴ ᴠᴇɴᴛᴇ.'
-    expired-returned: '&8[&6ᴄʀᴇᴡᴄᴍᴏɪ&8] &r&cᴠᴏᴛʀᴇ ᴀɴɴᴏɴᴄᴇ ᴀ ᴇxᴘɪʀé ᴀᴜ ʙᴏᴜᴛ ᴅᴇ &e{days}&c ᴊᴏᴜʀꜱ.'
-    expired-returned-offline: '&8[&6ᴄʀᴇᴡᴄᴍᴏɪ&8] &r&aᴠᴏᴜꜱ ᴀᴠᴇᴢ ʀᴇᴄᴜᴘéʀé &e{count}&a ᴏʙᴊᴇᴛ(ꜱ) ᴅ''ᴀɴᴄɪᴇɴɴᴇꜱ ᴀɴɴᴏɴᴄᴇꜱ ᴇxᴘɪʀéᴇꜱ.'
-    min-price: '&cʟᴇ ᴘʀɪx ᴍɪɴɪᴍᴜᴍ ᴇꜱᴛ ᴅᴇ &e{amount}&c.'
-    listed: '&aᴏʙᴊᴇᴛ ᴍɪꜱ ᴇɴ ᴠᴇɴᴛᴇ ᴘᴏᴜʀ &e{amount}&a !'
-    sold: '&aᴠᴏᴛʀᴇ ᴀɴɴᴏɴᴄᴇ ᴀ ᴇᴛᴇ ᴀᴄʜᴇᴛᴇᴇ ᴘᴀʀ &e{player}&a.'
-    not-available: '&8[&6ᴄʀᴇᴡᴄᴍᴏɪ&8] &r&cᴄᴇᴛᴛᴇ ᴀɴɴᴏɴᴄᴇ ɴ''ᴇꜱᴛ ᴘʟᴜꜱ ᴅɪꜱᴘᴏɴɪʙʟᴇ.'
-    buy-success: '&8[&6ᴄʀᴇᴡᴄᴍᴏɪ&8] &r&aᴀᴄʜᴀᴛ ᴇꜰꜰᴇᴄᴛᴜé ᴀᴠᴇᴄ ꜱᴜᴄᴄèꜱ !'
-    buy-not-enough-money: '&8[&6ᴄʀᴇᴡᴄᴍᴏɪ&8] &r&cᴠᴏᴜꜱ ɴ''ᴀᴠᴇᴢ ᴘᴀꜱ ᴀꜱꜱᴇᴢ ᴅ''ᴀʀɢᴇɴᴛ'
-    buy-inventory-full: '&8[&6ᴄʀᴇᴡᴄᴍᴏɪ&8] &r&cᴠᴏᴛʀᴇ ɪɴᴠᴇɴᴛᴀɪʀᴇ ᴇꜱᴛ ᴘʟᴇɪɴ.'
-    buy-own-item: '&8[&6ᴄʀᴇᴡᴄᴍᴏɪ&8] &r&cᴠᴏᴜꜱ ɴᴇ ᴘᴏᴜᴠᴇᴢ ᴘᴀꜱ ᴀᴄʜᴇᴛᴇʀ ᴠᴏᴛʀᴇ ᴘʀᴏᴘʀᴇ ᴀɴɴᴏɴᴄᴇ.'
-    seller-notified: '&8[&6ᴇᴄᴏɴᴏᴍʏ&8] &r&aᴠᴏᴛʀᴇ ᴀɴɴᴏɴᴄᴇ ᴀ éᴛé ᴀᴄʜᴇᴛéᴇ ᴘᴀʀ &e{player}&a.'
-  currency-symbol: §f
-  fisherman:
-    not-enough-money: '&cᴛᴜ ɴ''ᴀꜱ ᴘᴀꜱ ᴀꜱꜱᴇᴢ ᴅ''ᴀʀɢᴇɴᴛ ᴘᴏᴜʀ ᴀᴄʜᴇᴛᴇʀ ᴄᴇᴛᴀ.'
-moderation:
-  info:
-    usage: '&cᴜꜱᴀɢᴇ : /ɪɴꜰᴏ ʙᴏᴜɴᴛʏ <ᴊᴏᴜᴇᴜʀ>'
-    separator: '&8&ᴍ----------------------------------------'
-    title: '&4&lᴛᴀʙʟᴇᴀᴜ ᴅᴇ ʙᴏʀᴅ &7- &e{player}'
-    total-bounty: '&7ᴘʀɪᴍᴇ ᴛᴏᴛᴀʟᴇ : &a{amount}'
-    server-bounty: '&7ᴅᴏɴᴛ ᴘʀɪᴍᴇ ꜱᴇʀᴠᴇᴜʀ : &a{amount}'
-    hearts: '&7ᴄᴏᴇᴜʀꜱ ʀᴇᴛɪʀᴇꜱ : &c{removed} &7/ &e{ᴍᴀx}'
-    max-health: '&7ᴠɪᴇ ᴍᴀx ᴀᴄᴛᴜᴇʟʟᴇ : &e{current} &7♥ &8(ꜱᴜʀ {base})'
-    unluck-tier: '&7ᴘᴀʟɪᴇʀ ᴅᴇ ᴍᴀʟᴄʜᴀɴᴄᴇ (ᴜɴʟᴜᴄᴋ) : {tier}{reduction}'
-  vanish:
-    player-only: '&cᴄᴏᴍᴍᴀɴᴅᴇ ʀᴇꜱᴇʀᴠᴇᴇ ᴀᴜx ᴊᴏᴜᴇᴜʀꜱ.'
-    staff-required: '&cᴍᴏᴅᴇ ꜱᴛᴀꜰꜰ ʀᴇǫᴜɪꜱ ᴘᴏᴜʀ /ᴠᴀɴɪꜱʜ.'
-    enabled: '&6ᴠᴀɴɪꜱʜ ᴀᴄᴛɪᴠé : ᴛᴜ ᴇꜱ ɪɴᴠɪꜱɪʙʟᴇ ᴇᴛ ʜᴏʀꜱ ᴅᴜ ᴛᴀʙ.'
-    disabled: '&aᴠᴀɴɪꜱʜ ᴅéꜱᴀᴄᴛɪᴠé : ᴛᴜ ᴇꜱ ᴠɪꜱɪʙʟᴇ.'
-  staff:
-    player-only: '&cᴄᴏᴍᴍᴀɴᴅᴇ ʀᴇꜱᴇʀᴠᴇᴇ ᴀᴜx ᴊᴏᴜᴇᴜʀꜱ.'
-    staff-only: '&cʀéꜱᴇʀᴠé ᴀᴜ ꜱᴛᴀꜰꜰ.'
-    enabled: '&6ᴍᴏᴅᴇ ꜱᴛᴀꜰꜰ ᴀᴄᴛɪᴠé'
-    disabled: '&aᴍᴏᴅᴇ ꜱᴛᴀꜰꜰ ᴅéꜱᴀᴄᴛɪᴠé'
-    no-permission: '&cᴛᴜ ɴ''ᴀꜱ ᴘᴀꜱ ʟᴀ ᴘᴇʀᴍɪꜱꜱɪᴏɴ ᴅ''ᴜᴛɪʟɪꜱᴇʀ ᴄᴇᴛᴛᴇ ᴄᴏᴍᴍᴀɴᴅᴇ.'
-    player-not-found: '&cᴊᴏᴜᴇᴜʀ ɪɴᴛʀᴏᴜᴠᴀʙʟᴇ ᴏᴜ ʜᴏʀꜱ ʟɪɢɴᴇ.'
-    info-usage: '&cᴘʀéᴄɪꜱᴇ ᴜɴ ᴊᴏᴜᴇᴜʀ : /ꜱᴛᴀꜰꜰ ɪɴꜰᴏ <ᴊᴏᴜᴇᴜʀ>'
-    info-title: '&7--- ɪɴꜰᴏꜱ ꜱᴛᴀꜰꜰ ᴅᴇ &e{player}&7 ---'
-    info-role: '&7ᴠʀᴀɪ ʀᴀɴɢ : {role}'
-    info-mode: '&7ᴍᴏᴅᴇ ꜱᴛᴀꜰꜰ : {status}'
-    info-vanish: '&7ᴠᴀɴɪꜱʜ : {status}'
-  duelarena:
-    no-permission: '&cᴘᴇʀᴍɪꜱꜱɪᴏɴ ɪɴꜱᴜꜰꜰɪꜱᴀɴᴛᴇ.'
-    usage: '&cᴜꜱᴀɢᴇ : /ᴅᴜᴇʟᴀʀᴇɴᴀ <ᴄᴏʀɴᴇʀ1|ᴄᴏʀɴᴇʀ2|ꜱᴀᴠᴇ|ʀᴇꜱᴇᴛ>'
-    player-only: '&cꜱᴇᴜʟ ᴜɴ ᴊᴏᴜᴇᴜʀ ᴘᴇᴜᴛ ᴘᴏꜱᴇʀ ᴜɴ ᴄᴏɪɴ.'
-    corner-set: '&aᴄᴏɪɴ {index} ᴅᴇ ʟ''ᴀʀᴇɴᴇ ᴘᴏꜱᴇ ᴀ ᴛᴀ ᴘᴏꜱɪᴛɪᴏɴ.'
-    ready-to-save: '&7ᴢᴏɴᴇ ᴅᴇꜰɪɴɪᴇ. ᴅᴇᴄᴏʀᴇ ʟ''ᴀʀᴇɴᴇ ᴘᴜɪꜱ ꜰᴀɪꜱ &e/duelarena save&7.'
-    no-save: '&cᴀᴜᴄᴜɴᴇ ꜱᴀᴜᴠᴇɢᴀʀᴅᴇ ɴ''ᴇxɪꜱᴛᴇ ᴇɴᴄᴏʀᴇ. ꜰᴀɪꜱ ᴅ''ᴀʙᴏʀᴅ /duelarena save.'
-    reset-started: '&aʀᴇꜱᴛᴀᴜʀᴀᴛɪᴏɴ ᴅᴇ ʟ''ᴀʀᴇɴᴇ ᴇɴ ᴄᴏᴜʀꜱ.'
-    corners-required: '&cᴅᴇꜰɪɴɪꜱꜱᴇᴢ ᴅ''ᴀʙᴏʀᴅ ʟᴇꜱ ᴅᴇᴜx ᴄᴏɪɴꜱ ᴀᴠᴇᴄ /ᴅᴜᴇʟᴀʀᴇɴᴀ ᴄᴏʀɴᴇʀ1 ᴇᴛ /ᴅᴜᴇʟᴀʀᴇɴᴀ ᴄᴏʀɴᴇʀ2.'
-    world-not-loaded: '&cʟᴇ ᴍᴏɴᴅᴇ ᴅᴇ ʟ''ᴀʀᴇɴᴇ (&e{world}&c) ɴ''ᴇꜱᴛ ᴘᴀꜱ ᴄʜᴀʀɢᴇ.'
-    saved: '&aᴀʀᴇɴᴇ ꜱᴀᴜᴠᴇɢᴀʀᴅᴇᴇ (&e{blocks}&a ʙʟᴏᴄꜱ). ᴇʟʟᴇ ꜱᴇʀᴀ ʀᴇꜱᴛᴀᴜʀᴇᴇ ᴀᴘʀᴇꜱ ᴄʜᴀǫᴜᴇ ᴅᴜᴇʟ.'
-  vanish-list:
-    no-permission: '&cᴘᴇʀᴍɪꜱꜱɪᴏɴ ɪɴꜱᴜꜰꜰɪꜱᴀɴᴛᴇ.'
-    separator: '&8&m-----------------------------'
-    header: '&e&lᴊᴏᴜᴇᴜʀꜱ ᴇɴ ᴠᴀɴɪꜱʜ &7({count})'
-    empty: '&7ᴀᴜᴄᴜɴ ᴊᴏᴜᴇᴜʀ ɴ''ᴇꜱᴛ ᴀᴄᴛᴜᴇʟʟᴇᴍᴇɴᴛ ᴇɴ ᴠᴀɴɪꜱʜ.'
-    players: '&f• &a{players}'
-teleport:
-  tpahere:
-    player-only: '&cᴄᴏᴍᴍᴀɴᴅᴇ ʀᴇꜱᴇʀᴠᴇᴇ ᴀᴜx ᴊᴏᴜᴇᴜʀꜱ.'
-  tpaccept:
-    player-only: '&cᴄᴏᴍᴍᴀɴᴅᴇ ʀᴇꜱᴇʀᴠᴇᴇ ᴀᴜx ᴊᴏᴜᴇᴜʀꜱ.'
-  tpa:
-    player-only: '&cᴄᴏᴍᴍᴀɴᴅᴇ ʀᴇꜱᴇʀᴠᴇᴇ ᴀᴜx ᴊᴏᴜᴇᴜʀꜱ.'
-  sethome:
-    player-only: '&cᴄᴏᴍᴍᴀɴᴅᴇ ʀᴇꜱᴇʀᴠᴇᴇ ᴀᴜx ᴊᴏᴜᴇᴜʀꜱ.'
-  home:
-    player-only: '&cᴄᴏᴍᴍᴀɴᴅᴇ ʀᴇꜱᴇʀᴠᴇᴇ ᴀᴜx ᴊᴏᴜᴇᴜʀꜱ.'
-  delhome:
-    player-only: '&cᴄᴏᴍᴍᴀɴᴅᴇ ʀᴇꜱᴇʀᴠᴇᴇ ᴀᴜx ᴊᴏᴜᴇᴜʀꜱ.'
-    usage: '&cᴜꜱᴀɢᴇ : /ᴅᴇʟʜᴏᴍᴇ <ɴᴏᴍ>'
-    success: '&aʜᴏᴍᴇ &f{name} &aꜱᴜᴘᴘʀɪᴍᴇ.'
-    not-found: '&cʜᴏᴍᴇ &f{name} &cɪɴᴛʀᴏᴜᴠᴀʙʟᴇ.'
-  spawn:
-    player-only: '&cᴄᴏᴍᴍᴀɴᴅᴇ ʀᴇꜱᴇʀᴠᴇᴇ ᴀᴜx ᴊᴏᴜᴇᴜʀꜱ.'
-    world-not-found: '&cʟᴇ ᴍᴏɴᴅᴇ ᴅᴜ ꜱᴘᴀᴡɴ ("{world}") ᴇꜱᴛ ɪɴᴛʀᴏᴜᴠᴀʙʟᴇ.'
-    teleported: '&aᴠᴏᴜꜱ ᴀᴠᴇᴢ éᴛé ᴛéʟéᴘᴏʀᴛé ᴀᴜ ꜱᴘᴀᴡɴ.'
-claims:
-  command:
-    trust-usage: '&cᴜꜱᴀɢᴇ: /ᴄʟᴀɪᴍ ᴛʀᴜꜱᴛ <ᴊᴏᴜᴇᴜʀ>'
-    untrust-usage: '&cᴜꜱᴀɢᴇ: /ᴄʟᴀɪᴍ ᴜɴᴛʀᴜꜱᴛ <ᴊᴏᴜᴇᴜʀ>'
-    usage: '&cᴜꜱᴀɢᴇ: /ᴄʟᴀɪᴍ [ᴜɴᴄʟᴀɪᴍ|ᴛʀᴜꜱᴛ <ᴊᴏᴜᴇᴜʀ>|ᴜɴᴛʀᴜꜱᴛ <ᴊᴏᴜᴇᴜʀ>|ɪɴꜰᴏ|ꜱᴇᴛᴛɪɴɢꜱ|ꜱᴇᴇ|ꜱʜᴏᴘ|ꜱᴇʟʟ <prix>|buy|ah]'
-    sell-usage: '&cᴜꜱᴀɢᴇ: /ᴄʟᴀɪᴍ ꜱᴇʟʟ <ᴘʀɪx>|ᴄᴀɴᴄᴇʟ'
-    player-only: '&cᴄᴏᴍᴍᴀɴᴅᴇ ʀᴇꜱᴇʀᴠᴇᴇ ᴀᴜx ᴊᴏᴜᴇᴜʀꜱ.'
-    info-owner: '&7ᴄᴇ ᴄʜᴜɴᴋ ᴀᴘᴘᴀʀᴛɪᴇɴᴛ à &e{owner}&7.'
-    info-trusted: '&7ᴊᴏᴜᴇᴜʀꜱ ᴅᴇ ᴄᴏɴꜰɪᴀɴᴄᴇ : &e{count} ᴊᴏᴜᴇᴜʀ(ꜱ).'
-    info-for-sale: '&7ᴄᴇ ᴄʟᴀɪᴍ ᴇꜱᴛ ᴇɴ ᴠᴇɴᴛᴇ ᴘᴏᴜʀ &e{price}&7.'
-  admin:
-    delete-success: '&aʟᴇ ᴄʟᴀɪᴍ ᴅᴇ &f{world} &a({x}, {z}) ᴀ ᴇᴛᴇ ꜱᴜᴘᴘʀɪᴍᴇ.'
-    delete-failed: '&cɪᴍᴘᴏꜱꜱɪʙʟᴇ ᴅᴇ ꜱᴜᴘᴘʀɪᴍᴇʀ ᴄᴇ ᴄʟᴀɪᴍ.'
-    teleport-success: '&aTéléportation au claim de &f{owner} &a({world}, {x}, {z}).'
-    teleport-unsafe: '&eAucun emplacement sûr trouvé dans ce chunk : vérifie ta position.'
-    teleport-failed: '&cLa téléportation a été annulée.'
-    teleport-claim-missing: '&cCe claim n''existe plus.'
-    teleport-world-missing: '&cLe monde &f{world} &cn''est pas chargé.'
-teams:
-  command:
-    player-only: '&cᴄᴇᴛᴛᴇ ᴄᴏᴍᴍᴀɴᴅᴇ ᴅᴏɪᴛ ᴇᴛʀᴇ ᴇxᴇᴄᴜᴛᴇᴇ ᴘᴀʀ ᴜɴ ᴊᴏᴜᴇᴜʀ.'
-    usage: '&cᴜꜱᴀɢᴇ : /ᴛᴇᴀᴍ <ᴄʀᴇᴀᴛᴇ|ᴀᴅᴅ|ᴀᴄᴄᴇᴘᴛ|ᴅᴇɴʏ|ʟᴇᴀᴠᴇ|ᴅɪꜱʙᴀɴᴅ|ɪɴꜰᴏ|ᴘʀᴏᴍᴏᴛᴇ|ꜱᴇᴛᴛɪɴɢꜱ>'
-  create:
-    usage: '&cᴜꜱᴀɢᴇ : /ᴛᴇᴀᴍ ᴄʀᴇᴀᴛᴇ <ɴᴏᴍ>'
-    already-in-team: '&cᴠᴏᴜꜱ ꜰᴀɪᴛᴇꜱ ᴅᴇᴊᴀ ᴘᴀʀᴛɪᴇ ᴅ''ᴜɴᴇ ᴇǫᴜɪᴘᴇ.'
-    name-taken: '&cᴄᴇ ɴᴏᴍ ᴅ''ᴇǫᴜɪᴘᴇ ᴇꜱᴛ ᴅᴇᴊᴀ ᴘʀɪꜱ.'
-    invalid-name: '&cɴᴏᴍ ɪɴᴠᴀʟɪᴅᴇ (3 ᴀ 16 ᴄᴀʀᴀᴄᴛᴇʀᴇꜱ, ʟᴇᴛᴛʀᴇꜱ/ᴄʜɪꜰꜰʀᴇꜱ/_ ᴜɴɪǫᴜᴇᴍᴇɴᴛ).'
-    failed: '&cᴜɴᴇ ᴇʀʀᴇᴜʀ ᴇꜱᴛ ꜱᴜʀᴠᴇɴᴜᴇ ʟᴏʀꜱ ᴅᴇ ʟᴀ ᴄʀᴇᴀᴛɪᴏɴ ᴅᴇ ʟ''ᴇǫᴜɪᴘᴇ.'
-  add:
-    usage: '&cᴜꜱᴀɢᴇ : /ᴛᴇᴀᴍ ᴀᴅᴅ <ᴊᴏᴜᴇᴜʀ>'
-    owner-only: '&cꜱᴇᴜʟ ʟᴇ ᴘʀᴏᴘʀɪᴇᴛᴀɪʀᴇ ᴅᴇ ʟ''ᴇǫᴜɪᴘᴇ ᴘᴇᴜᴛ ɪɴᴠɪᴛᴇʀ ᴅᴇꜱ ᴍᴇᴍʙʀᴇꜱ.'
-    not-in-team: '&cᴠᴏᴜꜱ ɴᴇ ꜰᴀɪᴛᴇꜱ ᴘᴀʀᴛɪᴇ ᴅ''ᴀᴜᴄᴜɴᴇ ᴇǫᴜɪᴘᴇ. ᴄʀᴇᴇᴢ-ᴇɴ ᴜɴᴇ ᴀᴠᴇᴄ &f/ᴛᴇᴀᴍ ᴄʀᴇᴀᴛᴇ <ɴᴏᴍ>&c.'
-    target-offline: '&cʟᴇ ᴊᴏᴜᴇᴜʀ ᴠᴏᴜꜱ ᴀʏᴀɴᴛ ɪɴᴠɪᴛᴇ ɴ''ᴇꜱᴛ ᴘʟᴜꜱ ᴇɴ ʟɪɢɴᴇ.'
-  invite:
-    instructions: '&aᴛᴀᴘᴇᴢ &f/ᴛᴇᴀᴍ ᴀᴄᴄᴇᴘᴛ&a ᴘᴏᴜʀ ᴀᴄᴄᴇᴘᴛᴇʀ ᴏᴜ &f/ᴛᴇᴀᴍ ᴅᴇɴʏ&a ᴘᴏᴜʀ ʀᴇꜰᴜꜱᴇʀ (60ꜱ).'
-  generic:
-    error: '&cᴜɴᴇ ᴇʀʀᴇᴜʀ ᴇꜱᴛ ꜱᴜʀᴠᴇɴᴜᴇ.'
-    already-in-team: '&cᴠᴏᴜꜱ ꜰᴀɪᴛᴇꜱ ᴅᴇᴊᴀ ᴘᴀʀᴛɪᴇ ᴅ''ᴜɴᴇ ᴇǫᴜɪᴘᴇ.'
-    not-found: '&cᴄᴇᴛᴛᴇ ᴇǫᴜɪᴘᴇ ɴ''ᴇxɪꜱᴛᴇ ᴘʟᴜꜱ.'
-    not-in-team: '&cᴠᴏᴜꜱ ɴᴇ ꜰᴀɪᴛᴇꜱ ᴘᴀʀᴛɪᴇ ᴅ''ᴀᴜᴄᴜɴᴇ ᴇǫᴜɪᴘᴇ.'
-  accept:
-    success: '&aᴠᴏᴜꜱ ᴀᴠᴇᴢ ʀᴇᴊᴏɪɴᴛ ʟ''ᴇǫᴜɪᴘᴇ !'
-    no-invite: '&cᴠᴏᴜꜱ ɴ''ᴀᴠᴇᴢ ᴀᴜᴄᴜɴᴇ ɪɴᴠɪᴛᴀᴛɪᴏɴ ᴇɴ ᴀᴛᴛᴇɴᴛᴇ.'
-  deny:
-    success: '&aɪɴᴠɪᴛᴀᴛɪᴏɴ ʀᴇꜰᴜꜱᴇᴇ.'
-  leave:
-    success: '&aᴠᴏᴜꜱ ᴀᴠᴇᴢ ǫᴜɪᴛᴛᴇ ᴠᴏᴛʀᴇ ᴇǫᴜɪᴘᴇ.'
-  disband:
-    owner-only: '&cꜱᴇᴜʟ ʟᴇ ᴘʀᴏᴘʀɪᴇᴛᴀɪʀᴇ ᴅᴇ ʟ''ᴇǫᴜɪᴘᴇ ᴘᴇᴜᴛ ʟᴀ ᴅɪꜱꜱᴏᴜᴅʀᴇ.'
-  settings:
-    usage: '&cᴜꜱᴀɢᴇ : /ᴛᴇᴀᴍ ꜱᴇᴛᴛɪɴɢꜱ [ꜰʀɪᴇɴᴅʟʏꜰɪʀᴇ <ᴏɴ|ᴏꜰꜰ>]'
-    status: '&7ᴘᴠᴘ ᴇɴᴛʀᴇ ᴍᴇᴍʙʀᴇꜱ : {status}'
-    owner-only: '&cꜱᴇᴜʟ ʟᴇ ꜰᴏɴᴅᴀᴛᴇᴜʀ ᴘᴇᴜᴛ ᴍᴏᴅɪꜰɪᴇʀ ʟᴇꜱ ᴘᴀʀᴀᴍᴇᴛʀᴇꜱ.'
-    enabled: '&eʟᴇ ᴘᴠᴘ ᴇɴᴛʀᴇ ᴍᴇᴍʙʀᴇꜱ ᴅᴇ ʟ''ᴇǫᴜɪᴘᴇ ᴇꜱᴛ ᴍᴀɪɴᴛᴇɴᴀɴᴛ ᴀᴄᴛɪꜰ.'
-    disabled: '&aʟᴇ ᴘᴠᴘ ᴇɴᴛʀᴇ ᴍᴇᴍʙʀᴇꜱ ᴅᴇ ʟ''ᴇǫᴜɪᴘᴇ ᴇꜱᴛ ᴅᴇꜱᴀᴄᴛɪᴠᴇ.'
-  promote:
-    usage: '&cUsage : /team promote <joueur>'
-    owner-only: '&cSeul le fondateur peut promouvoir les membres.'
-    target-not-in-team: '&c{player} ne fait pas partie de votre équipe.'
-    self: '&cVous ne pouvez pas vous promouvoir vous-même.'
-    max-rank: '&e{player} possède déjà le grade maximal.'
-    success: '&a{player} a été promu au grade suivant.'
-    received: '&aVotre grade dans l’équipe a été modifié.'
-  created: '&aᴠᴏᴛʀᴇ ᴇǫᴜɪᴘᴇ &e{team}&a ᴀ ᴇᴛᴇ ᴄʀᴇᴇᴇ !'
-  invite-sent: '&aɪɴᴠɪᴛᴀᴛɪᴏɴ ᴇɴᴠᴏʏᴇᴇ ᴀ &e{player}&a.'
-  invite-received: '&e{player}&a ᴠᴏᴜꜱ ᴀ ɪɴᴠɪᴛᴇ ᴅᴀɴꜱ ꜱᴏɴ ᴇǫᴜɪᴘᴇ !'
-  target-already: '&c{player} ꜰᴀɪᴛ ᴅᴇᴊᴀ ᴘᴀʀᴛɪᴇ ᴅ''ᴜɴᴇ ᴇǫᴜɪᴘᴇ.'
-  target-offline: '&c{player} ᴅᴏɪᴛ ᴇᴛʀᴇ ᴇɴ ʟɪɢɴᴇ ᴘᴏᴜʀ ʀᴇᴄᴇᴠᴏɪʀ ᴜɴᴇ ɪɴᴠɪᴛᴀᴛɪᴏɴ.'
-  already-invited: '&c{player} ᴀ ᴅᴇᴊᴀ ᴜɴᴇ ɪɴᴠɪᴛᴀᴛɪᴏɴ ᴇɴ ᴀᴛᴛᴇɴᴛᴇ.'
-  invite-refused: '&c{player} ᴀ ʀᴇꜰᴜꜱᴇ ᴠᴏᴛʀᴇ ɪɴᴠɪᴛᴀᴛɪᴏɴ.'
-  disbanded: '&aᴠᴏᴛʀᴇ ᴇǫᴜɪᴘᴇ ᴀ ᴇᴛᴇ ᴅɪꜱꜱᴏᴜᴛᴇ.'
-  not-found-by-name: '&cᴀᴜᴄᴜɴᴇ ᴇǫᴜɪᴘᴇ ɴᴏᴍᴍᴇᴇ &e{team}&c ɴ''ᴇxɪꜱᴛᴇ.'
-  info-header: '&6&l--- ᴇǫᴜɪᴘᴇ {team} ---'
-  info-owner: '&7ᴘʀᴏᴘʀɪᴇᴛᴀɪʀᴇ : &e{owner}'
-  info-members: '&7ᴍᴇᴍʙʀᴇꜱ (&e{count}&7) : &e{members}'
-roles:
-  command:
-    player-usage: '&cᴘʀéᴄɪꜱᴇᴢ ᴜɴ ᴊᴏᴜᴇᴜʀ : /ʀᴀɴᴋ <ᴊᴏᴜᴇᴜʀ>'
-    no-permission: '&cᴘᴇʀᴍɪꜱꜱɪᴏɴ ɪɴꜱᴜꜰꜰɪꜱᴀɴᴛᴇ.'
-  list:
-    header: '&7ʀôʟᴇꜱ ᴅɪꜱᴘᴏɴɪʙʟᴇꜱ :'
-  clear:
-    usage: '&cᴜꜱᴀɢᴇ : /ʀᴀɴᴋ ᴄʟᴇᴀʀ <ᴊᴏᴜᴇᴜʀ>'
-  player-not-online: '&cᴄᴇ ᴊᴏᴜᴇᴜʀ ɴ''ᴇꜱᴛ ᴘᴀꜱ ᴇɴ ʟɪɢɴᴇ.'
-  current: '&7ᴠᴏᴛʀᴇ ʀôʟᴇ ᴀᴄᴛᴜᴇʟ : {role}&r&7.'
-  list-entry: ' {prefix}&7({id})'
-  usage-set: '&cᴜꜱᴀɢᴇ : /ʀᴀɴᴋ ꜱᴇᴛ <ᴊᴏᴜᴇᴜʀ> <{roles}>'
-  unknown: '&cʀôʟᴇ ɪɴᴄᴏɴɴᴜ. ʀôʟᴇꜱ ᴠᴀʟɪᴅᴇꜱ : {roles}'
-  set: '&7{player} ᴀ ᴅéꜱᴏʀᴍᴀɪꜱ ʟᴇ ʀôʟᴇ {role}&r&7.'
-  cleared: '&7ᴀᴛᴛʀɪʙᴜᴛɪᴏɴ ᴍᴀɴᴜᴇʟʟᴇ ʀᴇᴛɪʀéᴇ ᴘᴏᴜʀ {player}'
-  player: '&7ʀôʟᴇ ᴅᴇ &e{player}&7 : {role}&r&7.'
-gui:
-  pets:
-    title: '&8&lᴘᴇᴛꜱ'
-    active: '&a&l✓ ᴘᴇᴛ ᴀᴄᴛɪꜰ'
-    activate: '&eᴄʟɪǫᴜᴇᴢ ᴘᴏᴜʀ ᴀᴄᴛɪᴠᴇʀ'
-    locked: '&c&l✘ ᴘᴇᴛ ɴᴏɴ ᴅᴇʙʟᴏǫᴜᴇ'
-    deactivate: '&7ᴄʟɪǫᴜᴇᴢ ᴀ ɴᴏᴜᴠᴇᴀᴜ ᴘᴏᴜʀ ʟᴇ ᴅᴇꜱᴀᴄᴛɪᴠᴇʀ.'
+craft:
+  reussi: "<green>Tu as fabriqué {arme}<green> !"
+  annonce: "<gold>{joueur} a fabriqué l'arme légendaire {arme}<gold> !"
+  refuse: "<red>Ce craft est impossible."
+  arme-deja-fabriquee: "<red>{arme}<red> a déjà été fabriquée sur ce serveur."
+  environnement-interdit: "<red>{arme}<red> ne peut être fabriquée que dans la dimension : {environnement}."
+  ingredient-legendaire: "<red>Une arme légendaire ne peut pas servir d'ingrédient."
+  erreur-de-sauvegarde: "<red>Craft annulé : la sauvegarde a échoué, préviens un administrateur."
+
+cooldown:
+  actif: "<red>{capacite}<gray> sera disponible dans <white>{temps}"
+
+capacite:
+  activee: "<green>{capacite} activée"
+
+pvp:
+  desactive: "<red>Le PvP est désactivé encore pendant <white>{temps}"
+  active: "<dark_red><bold>Le PvP est maintenant activé !"
+
+permission:
+  insuffisante: "<red>Tu n'as pas la permission d'utiliser cette commande."
+
+arme:
+  inconnue: "<red>Cette arme n'est pas reconnue : elle n'a aucun pouvoir."
+
+configuration:
+  erreur: "<red>Erreur de configuration : {erreur}"
+
+duplication:
+  detectee: "<red>Un exemplaire dupliqué d'une arme légendaire a été supprimé de ton inventaire."
+
+commande:
+  inconnue: "<red>Sous-commande inconnue. Utilise /dtplugin help."
+
+aide:
+  titre: "<gold><bold>DT-Plugin <gray>- commandes"
+  help: "<yellow>/dtplugin help <gray>- affiche cette aide"
+  reload: "<yellow>/dtplugin reload <gray>- recharge les configurations"
+  status: "<yellow>/dtplugin status <gray>- affiche l'état de l'événement"
+  start: "<yellow>/dtplugin start <gray>- démarre l'événement"
+  give: "<yellow>/dtplugin give [arme|all|ingredients] [joueur] <gray>- donne des armes ou les ingrédients de craft"
+
+don:
+  reussi: "<green>{arme}<green> donnée à {joueur}. Elle est désormais considérée comme déjà fabriquée."
+  ingredients-reussis: "<green>Ingrédients de toutes les recettes distribués à {joueur} ({nombre} objets au total). Les surplus ont été déposés au sol."
+  deja-fabriquee: "<red>{arme}<red> existe déjà : aucun exemplaire supplémentaire n'est donné."
+  inventaire-plein: "<red>L'inventaire de {joueur} est plein : {arme}<red> n'a pas été donnée."
+  erreur-de-sauvegarde: "<red>Don annulé : la sauvegarde a échoué. Consulte la console."
+  arme-inconnue: "<red>Arme inconnue. Utilise /dtplugin give [arme|all|ingredients] [joueur]."
+  joueur-introuvable: "<red>Joueur introuvable ou non connecté."
+
+reload:
+  reussi: "<green>Configurations rechargées."
+
+evenement:
+  demarre: "<gold><bold>L'événement commence ! <gray>Le PvP sera activé plus tard."
+  deja-demarre: "<red>L'événement est déjà démarré."
+  erreur-de-sauvegarde: "<red>Impossible d'enregistrer le départ de l'événement. Consulte la console."
+
+status:
+  titre: "<gold><bold>DT-Plugin <gray>- statut"
+  evenement: "<yellow>Événement : <white>{phase}"
+  pvp: "<yellow>PvP : <white>{etat}"
+  temps-avant-pvp: "<yellow>Temps avant le PvP : <white>{temps}"
+  temps-avant-fin: "<yellow>Temps avant la fin : <white>{temps}"
+  armes-craftees: "<yellow>Armes déjà craftées : <white>{nombre}/{total}"
+  armes-disponibles: "<yellow>Armes encore disponibles : <white>{armes}"
+
+phase:
+  non-demarre: "non démarré"
+  pvp-desactive: "en cours (PvP désactivé)"
+  pvp-actif: "en cours (PvP activé)"
+  termine: "terminé"
+
+pvp-etat:
+  actif: "activé"
+  inactif: "désactivé"
+
+capacites:
+  vol_de_coeur: "Vol de cœur"
+  sharpness_evolutive: "Sharpness évolutive"
+  fleche_explosive: "Flèche explosive"
+  lancer_de_zeus: "Lancer de Zeus"
+  degats_augmentes: "Dégâts augmentés"
+  coup_ecrasant: "Coup écrasant"
+  impact_de_lave: "Impact de lave"
+  etourdissement: "Étourdissement"
+  invocation_de_warden: "Invocation de Warden"
+  rayon_du_warden: "Warden Beam"
+  effet_wither: "Effet Wither"
+  cranes_de_wither: "Wither Skulls"
+  dash_du_dragon: "Dash du Dragon"
+  souffle_du_dragon: "Dragon Breath"
+  lunge: "Lunge"
